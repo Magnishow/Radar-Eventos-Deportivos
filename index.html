@@ -1,4 +1,8 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radar de eventos Flashea</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,6 +47,8 @@
 }
 
 * { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
 body { background: var(--night); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
 .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: .01em; }
@@ -99,6 +105,18 @@ section { margin-top: 3rem; }
 .pick p { margin: .5rem 0 0; color: var(--mute); }
 .pick ul { margin: .7rem 0 0; padding-left: 1.1rem; }
 .pick li { margin-top: .2rem; }
+
+
+/* Selector de país */
+.paises { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; margin-top: 2rem; }
+.paises button { text-align: left; font: inherit; color: var(--ink); background: var(--night-2); border: 1px solid var(--night-3); border-radius: 14px; padding: .9rem 1.1rem; cursor: pointer; min-width: 0; }
+.paises button b { display: block; font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; text-transform: uppercase; line-height: 1.1; }
+.paises button span { display: block; color: var(--mute); font-size: .88rem; margin-top: .15rem; }
+.paises button[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold), 0 0 24px rgba(242,189,69,.15); }
+.paises button[aria-pressed="true"] b { color: var(--gold); }
+.zonas { margin: -.4rem 0 1.2rem; }
+.zonas[hidden] { display: none; }
+.zonas button { font-size: .8rem; padding: .25rem .75rem; }
 
 /* Filtros */
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -163,11 +181,13 @@ footer img { width: 28px; height: 28px; border-radius: 7px; }
 }
 </style>
 
+</head>
+<body>
 <header class="hero">
   <div class="wrap">
     <div class="logo"><img alt="Logo" src="data:image/jpeg;base64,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"></div>
     <div>
-      <div class="eyebrow">Flashea · Panamá · Informe semanal</div>
+      <div class="eyebrow">Flashea · Panamá y Venezuela · Informe semanal</div>
       <h1>Radar de eventos</h1>
       <div class="meta" id="meta"></div>
     </div>
@@ -175,24 +195,26 @@ footer img { width: 28px; height: 28px; border-radius: 7px; }
 </header>
 
 <main class="wrap">
+  <nav class="paises" id="paises" aria-label="País"></nav>
   <div class="stats" id="stats"></div>
 
   <section>
-    <div class="sec-head"><h2><svg viewBox="0 0 18 22" aria-hidden="true"><path fill="var(--gold)" d="M11 0 0 13h7l-2 9 13-14h-7z"/></svg>Resumen</h2></div>
+    <div class="sec-head"><h2><svg viewBox="0 0 18 22" aria-hidden="true"><path fill="var(--gold)" d="M11 0 0 13h7l-2 9 13-14h-7z"/></svg>Resumen · <span data-pais-nombre></span></h2></div>
     <p class="lead" id="lead"></p>
     <div class="picks" id="picks"></div>
   </section>
 
   <section>
     <div class="sec-head">
-      <h2><svg viewBox="0 0 18 22" aria-hidden="true"><path fill="var(--gold)" d="M11 0 0 13h7l-2 9 13-14h-7z"/></svg>Agenda</h2>
+      <h2><svg viewBox="0 0 18 22" aria-hidden="true"><path fill="var(--gold)" d="M11 0 0 13h7l-2 9 13-14h-7z"/></svg>Agenda · <span data-pais-nombre></span></h2>
       <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo"></div>
     </div>
+    <div class="filters zonas" id="zonas" role="group" aria-label="Filtrar por estado" hidden></div>
     <div id="agenda"></div>
   </section>
 
   <section>
-    <div class="sec-head"><h2><svg viewBox="0 0 18 22" aria-hidden="true"><path fill="var(--gold)" d="M11 0 0 13h7l-2 9 13-14h-7z"/></svg>Oportunidades para Flashea</h2><p>Dónde llevar fotógrafos, por prioridad</p></div>
+    <div class="sec-head"><h2><svg viewBox="0 0 18 22" aria-hidden="true"><path fill="var(--gold)" d="M11 0 0 13h7l-2 9 13-14h-7z"/></svg>Oportunidades · <span data-pais-nombre></span></h2><p>Dónde llevar fotógrafos, por prioridad</p></div>
     <div class="table-wrap"><table>
       <thead><tr><th>Prioridad</th><th>Evento</th><th>Quiénes salen en las fotos</th><th>Acceso</th><th>Contacto</th><th>Cuándo coordinar</th></tr></thead>
       <tbody id="opps"></tbody>
@@ -200,7 +222,7 @@ footer img { width: 28px; height: 28px; border-radius: 7px; }
   </section>
 
   <section>
-    <div class="sec-head"><h2><svg viewBox="0 0 18 22" aria-hidden="true"><path fill="var(--gold)" d="M11 0 0 13h7l-2 9 13-14h-7z"/></svg>Fuentes</h2></div>
+    <div class="sec-head"><h2><svg viewBox="0 0 18 22" aria-hidden="true"><path fill="var(--gold)" d="M11 0 0 13h7l-2 9 13-14h-7z"/></svg>Fuentes · <span data-pais-nombre></span></h2></div>
     <ul class="sources" id="sources"></ul>
     <p class="fine" id="fine"></p>
   </section>
@@ -214,827 +236,1557 @@ const REPORT = {
  "semana": "2026-11-30",
  "actualizado": "2026-12-01T10:15",
  "horizonte": "Diciembre 2026 – marzo 2027",
- "lead": "De aquí a fin de marzo hay 57 eventos públicos en Panamá donde Flashea podría llevar fotógrafos. Los de más potencial son el Desfile de Navidad (12 dic) y los Carnavales (6–9 feb), aunque estos siguen sin confirmar por el sismo.",
- "stats": [
-  {
-   "n": "57",
-   "t": "eventos con fecha (dic–mar)"
-  },
-  {
-   "n": "4",
-   "t": "oportunidades de prioridad alta"
-  },
-  {
-   "n": "13 dic",
-   "t": "el día más cargado: 5 eventos"
-  },
-  {
-   "n": "48",
-   "t": "nuevos esta semana"
-  }
- ],
- "picks": [
-  {
-   "when": "12 DIC 2026 · CINTA COSTERA, 3:00 P.M.",
-   "title": "Desfile de Navidad City of Stars",
-   "text": "El desfile principal del festival navideño de la Alcaldía, del Mercado de Mariscos a la Plaza de la Democracia.",
-   "bullets": [
-    "Bandas, batuteras y carrozas: las familias compran",
-    "Ruta larga: varios fotógrafos en puntos fijos",
-    "Coordinar esta semana con la Alcaldía"
+ "paises": {
+  "pa": {
+   "nombre": "Panamá",
+   "alcance": "Todo el país",
+   "lead": "De aquí a fin de marzo hay 57 eventos públicos en Panamá donde Flashea podría llevar fotógrafos. Los de más potencial son el Desfile de Navidad (12 dic) y los Carnavales (6–9 feb), aunque estos siguen sin confirmar por el sismo.",
+   "stats": [
+    {
+     "n": "57",
+     "t": "eventos con fecha (dic–mar)"
+    },
+    {
+     "n": "4",
+     "t": "oportunidades de prioridad alta"
+    },
+    {
+     "n": "13 dic",
+     "t": "el día más cargado: 5 eventos"
+    },
+    {
+     "n": "48",
+     "t": "nuevos esta semana"
+    }
+   ],
+   "picks": [
+    {
+     "when": "12 DIC 2026 · CINTA COSTERA, 3:00 P.M.",
+     "title": "Desfile de Navidad City of Stars",
+     "text": "El desfile principal del festival navideño de la Alcaldía, del Mercado de Mariscos a la Plaza de la Democracia.",
+     "bullets": [
+      "Bandas, batuteras y carrozas: las familias compran",
+      "Ruta larga: varios fotógrafos en puntos fijos",
+      "Coordinar esta semana con la Alcaldía"
+     ]
+    },
+    {
+     "when": "6–9 FEB 2027 · LAS TABLAS, PENONOMÉ, CAPITAL",
+     "title": "Carnavales 2027",
+     "text": "Cuatro días de culecos, reinas y desfiles; el evento más fotografiado del año.",
+     "bullets": [
+      "Miles de personas mojadas y disfrazadas",
+      "Las Tablas y la capital aún no confirman tras el sismo",
+      "Seguir el anuncio de cada alcaldía"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-12-05",
+     "name": "Christmas Night Run",
+     "url": "https://carrerasnocturnaspty.com/",
+     "where": "Calzada de Amador · 5K recreativo, 6:30 p.m.",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmada",
+     "nuevo": true,
+     "note": "Carreras Panamá lo ubica en los estacionamientos de Canal House, Amador."
+    },
+    {
+     "d": "2026-12-05",
+     "name": "WBA Future Champions, 9.ª edición",
+     "url": "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838",
+     "where": "Gimnasio Atheyna Bylon, Cinta Costera · Boxeo juvenil, 3:00 p.m.",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Nota breve en Caldo Deportivo, Metro Libre (30 nov 2026); sin página propia del evento"
+    },
+    {
+     "d": "2026-12-05",
+     "name": "Circuito Veraguas Sunset Run 2026",
+     "url": "https://www.runningtime507.com",
+     "where": "Los Hatillos de La Colorada, Santiago de Veraguas · 5:00 p.m.",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Inscripción hasta el 3 dic",
+     "nuevo": true,
+     "fuente": "Inscripción en runningtime507.com; anunciada en Caldo Deportivo, Metro Libre (30 nov 2026)"
+    },
+    {
+     "d": "2026-12-05",
+     "name": "TABOGAZO 2026, 9.ª edición",
+     "url": "https://papaya25.info/events/tabogazo-2026",
+     "where": "WAA Panamá Blue Hub, Veracruz · 6:30 a.m.",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Calendario de Papaya25; sin página propia del organizador"
+    },
+    {
+     "d": "2026-12-06",
+     "name": "Media Maratón de Las Tablas",
+     "url": "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838",
+     "where": "Las Tablas, Los Santos · 21K; también centro de acopio para damnificados del sismo",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Nota breve en Caldo Deportivo, Metro Libre (30 nov 2026); sin página propia del evento"
+    },
+    {
+     "d": "2026-12-06",
+     "name": "Encendido del árbol navideño",
+     "url": "https://www.tvn-2.com/nacionales/festival-navideno-city-of-stars-alcaldia-de-panama_1_2264778.html",
+     "where": "Mirador del Pacífico, Cinta Costera · y encendido en 35 parques de corregimientos",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true
+    },
+    {
+     "d": "2026-12-06",
+     "name": "Campeonato PAFRA de diciembre",
+     "url": "https://www.instagram.com/clubatletpaframarcapasos/",
+     "where": "Clayton · 2K, 3K, 5K, 8K y 10K, 7:00 a.m.",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Listado en el calendario de Papaya25; inscripción por Instagram del club"
+    },
+    {
+     "d": "2026-12-07",
+     "name": "Marc Anthony, Wisin, Eddy Herrera y Los Rabanes",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/farandula/de-gloria-trevi-a-rawayana-los-conciertos-imperdibles-en-panama-para-cerrar-2026-FN26095536",
+     "where": "Estadio Rommel Fernández · Concierto por el Día de las Madres",
+     "tipo": "musica",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true
+    },
+    {
+     "d": "2026-12-09",
+     "name": "Clasificatorio FIBA AmeriCup Sub-16 Femenino",
+     "url": "https://about.fiba.basketball/es/news/fiba-u16-womens-americup-2027-centrobasket-qualifiers-participating-teams-full-schedule",
+     "where": "Ciudad de Panamá · Baloncesto, 5 selecciones",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "13"
+    },
+    {
+     "d": "2026-12-10",
+     "name": "Rawayana",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/farandula/de-gloria-trevi-a-rawayana-los-conciertos-imperdibles-en-panama-para-cerrar-2026-FN26095536",
+     "where": "Estadio Rommel Fernández · Concierto",
+     "tipo": "musica",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true
+    },
+    {
+     "d": "2026-12-12",
+     "name": "Desfile de Navidad City of Stars",
+     "url": "https://www.telemetro.com/nacionales/desfiles-navidenos-panama-2026-conoce-las-fechas-y-lugares-las-actividades-diciembre-n6099986",
+     "where": "Cinta Costera, del Mercado de Mariscos a la Plaza de la Democracia · 3:00 p.m.",
+     "tipo": "tradiciones",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "note": "Cierre vial desde las 10:00 p.m. del 11 dic hasta las 5:00 a.m. del 13 dic."
+    },
+    {
+     "d": "2026-12-13",
+     "name": "Santas Race, 15.ª edición",
+     "url": "https://www.santasrace.com/",
+     "where": "Ciudad del Saber · 5K carrera y caminata, 7:00 a.m.",
+     "tipo": "deportes",
+     "estado": "warn",
+     "estadoTxt": "Agotada según Papaya25",
+     "nuevo": true,
+     "note": "El sitio oficial aún vende números ($10) sin decir que esté agotada; confirmar."
+    },
+    {
+     "d": "2026-12-13",
+     "name": "Carrera Navideña Penonomé",
+     "url": "https://www.panamarunners.com/v2/?e=185",
+     "where": "El Retorno, Penonomé · 5K, 1K, 0.5K, 6:30 a.m.",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmada",
+     "nuevo": true
+    },
+    {
+     "d": "2026-12-13",
+     "name": "Fitness Challenge Panamá",
+     "url": "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838",
+     "where": "Atheyna Bylon, Cinta Costera 1 · Fuerza y habilidad",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Nota breve en Caldo Deportivo, Metro Libre (30 nov 2026); sin página propia del evento"
+    },
+    {
+     "d": "2026-12-13",
+     "name": "Campeonato Nacional 4x4, semifinales",
+     "url": "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838",
+     "where": "Pista La Cañada, Ocú · 9:00 a.m. · 4, 6 y 8 cilindros",
+     "tipo": "motor",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Nota breve en Caldo Deportivo, Metro Libre (30 nov 2026); sin página propia del evento"
+    },
+    {
+     "d": "2026-12-13",
+     "name": "Carrera Subteniente Rolando Martínez",
+     "url": "https://papaya25.info/events/carrera-subteniente-rolando-martinez",
+     "where": "Plaza V Centenario · 6:30 a.m.",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmada",
+     "nuevo": true,
+     "fuente": "Calendario de Papaya25; sin página propia del organizador"
+    },
+    {
+     "d": "2026-12-19",
+     "name": "Desfile navideño de San Miguelito",
+     "url": "https://www.telemetro.com/nacionales/desfiles-navidenos-panama-2026-conoce-las-fechas-y-lugares-las-actividades-diciembre-n6099986",
+     "where": "De Moya a Los Andes · 4:00 p.m.",
+     "tipo": "tradiciones",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true
+    },
+    {
+     "d": "2026-12-19",
+     "name": "Desfile navideño de Arraiján",
+     "url": "https://www.telemetro.com/nacionales/desfiles-navidenos-panama-2026-conoce-las-fechas-y-lugares-las-actividades-diciembre-n6099986",
+     "where": "Arraiján (ruta sin publicar) · 4:00 p.m.",
+     "tipo": "tradiciones",
+     "estado": "warn",
+     "estadoTxt": "Ruta por confirmar",
+     "nuevo": true
+    },
+    {
+     "d": "2026-12-19",
+     "name": "Christmas Night Run Jamón & Pavo",
+     "url": "https://www.panamarunners.com/",
+     "where": "Cinta Costera 3 · 5K, 1K",
+     "tipo": "deportes",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "note": "No aparece en el calendario de Panama Runners al revisarlo."
+    },
+    {
+     "d": "2026-12-26",
+     "name": "Fonseca",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/farandula/de-gloria-trevi-a-rawayana-los-conciertos-imperdibles-en-panama-para-cerrar-2026-FN26095536",
+     "where": "The Buenaventura Golf & Beach Resort, Río Hato, Coclé · Concierto",
+     "tipo": "musica",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true
+    },
+    {
+     "d": "2026-12-31",
+     "name": "La Doce: Fiesta de Fin de Año",
+     "url": "https://www.telemetro.com/nacionales/festival-fin-ano-2026-anuncian-fiesta-la-doce-artistas-nacionales-e-internacionales-n6099970",
+     "where": "Mirador del Pacífico, Cinta Costera · 8:00 p.m. a 4:00 a.m.",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true
+    },
+    {
+     "d": "2027-01-02",
+     "name": "Campeonato Nacional de Béisbol Juvenil 2027",
+     "url": "https://www.laestrella.com.pa/deportes/campeonato-nacional-de-beisbol-juvenil-2027-comenzara-el-2-de-enero-AG25014765",
+     "where": "Todo el país · Fedebeis · inauguración",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmado"
+    },
+    {
+     "d": "2027-01-06",
+     "name": "Feria Internacional de las Flores y del Café",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Boquete, Chiriquí · más de 180 mil visitantes en 2026",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "17",
+     "nuevo": true,
+     "note": "Otra fuente dice del 7 al 18 de enero.",
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-01-06",
+     "name": "Fiesta de Reyes",
+     "url": "https://www.tvn-2.com/nacionales/festival-navideno-city-of-stars-alcaldia-de-panama_1_2264778.html",
+     "where": "Ciudad de Panamá (lugar sin publicar)",
+     "tipo": "fiestas",
+     "estado": "warn",
+     "estadoTxt": "Lugar por confirmar",
+     "end": "7",
+     "nuevo": true
+    },
+    {
+     "d": "2027-01-13",
+     "name": "Feria de San Sebastián de Ocú",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Ocú, Herrera · agropecuaria y folclórica",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "17",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-01-14",
+     "name": "Panama Jazz Festival, 24.ª edición",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/panama-jazz-festival-rendira-homenaje-a-jimmy-maxwell-en-su-24-edicion-LH25005871",
+     "where": "Ciudad de Panamá · varias sedes",
+     "tipo": "musica",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "16",
+     "nuevo": true
+    },
+    {
+     "d": "2027-01-14",
+     "name": "Feria del Guandú de San Francisco de la Montaña",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Veraguas",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "17",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-01-14",
+     "name": "Feria Ecoturística y Cultural de Playa Pixvae",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Veraguas",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "17",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-01-16",
+     "name": "New Balance El Valle Panamá",
+     "url": "https://itra.run/Races/RaceDetails/NEW.BALANCE.EL.VALLE.PANAMA.EL.VALLE.ULTRA.50.KM/2027/120906",
+     "where": "El Valle de Antón · Trail 42K y ultra 50K",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmada"
+    },
+    {
+     "d": "2027-01-16",
+     "name": "Evento en Autódromo Panamá",
+     "url": "https://autodromopanama.com/",
+     "where": "Autódromo Panamá · 1:00 p.m.",
+     "tipo": "motor",
+     "estado": "warn",
+     "estadoTxt": "Sin detalle",
+     "nuevo": true,
+     "note": "El sitio del autódromo muestra la fecha sin decir qué evento es."
+    },
+    {
+     "d": "2027-01-20",
+     "name": "Feria Internacional de La Chorrera",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "La Chorrera, Panamá Oeste",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "31",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-01-22",
+     "name": "Feria de la Sandía de Calobre",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Calobre, Veraguas",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "24",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-01-28",
+     "name": "Panama Crossroads, 5.ª edición",
+     "url": "https://www.diaadia.com.pa/fama/milo-j-llega-al-panama-crossroads-2027-que-prepara-tres-dias-de-musica-gastronomia-y",
+     "where": "Amador, junto al Biomuseo · Milo J, Los Cafres · entrada gratuita",
+     "tipo": "musica",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "30",
+     "nuevo": true
+    },
+    {
+     "d": "2027-01-28",
+     "name": "Feria de la Naranja",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Churuquita Grande, Penonomé, Coclé",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "31",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-01-28",
+     "name": "Feria de Santa Fe de Veraguas",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Santa Fe, Veraguas",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "31",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-01-30",
+     "name": "ProSpec Series, 1.ª fecha",
+     "url": "https://racingcalendar.net/circuit/autodromo-panama",
+     "where": "Autódromo Panamá",
+     "tipo": "motor",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "end": "31",
+     "nuevo": true
+    },
+    {
+     "d": "2027-01-30",
+     "name": "Reik",
+     "url": "https://www.diaadia.com.pa/fama/que-no-se-te-pase-estos-son-los-conciertos-que-pondran-cantar-panama-antes-de-acabar-2026",
+     "where": "Arena Roberto Durán · Concierto",
+     "tipo": "musica",
+     "estado": "warn",
+     "estadoTxt": "Fecha en duda",
+     "nuevo": true,
+     "note": "TicketPlus lo pone el 31 de enero."
+    },
+    {
+     "d": "2027-01-31",
+     "name": "Triatlón Trillalta",
+     "url": "https://www.ahotu.com/es/calendario/panama",
+     "where": "La playita del Causeway, Amador · Triatlón",
+     "tipo": "deportes",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true
+    },
+    {
+     "d": "2027-01-31",
+     "name": "Lake to Lake",
+     "url": "https://papaya25.info/events/lake-to-lake",
+     "where": "Cuadro de béisbol (lugar exacto sin publicar) · 6:30 a.m.",
+     "tipo": "deportes",
+     "estado": "warn",
+     "estadoTxt": "Lugar por confirmar",
+     "nuevo": true,
+     "fuente": "Calendario de Papaya25; sin página propia del organizador"
+    },
+    {
+     "d": "2027-02-06",
+     "name": "Carnavales 2027",
+     "url": "https://www.tvn-2.com/nacionales/carnavales-2027-alcaldes-decidiran-si-realizan-distritos-afectados-terremoto_1_2270205.html",
+     "where": "Las Tablas, Penonomé, Chitré, Ciudad de Panamá y más · culecos, reinas y desfiles",
+     "tipo": "tradiciones",
+     "estado": "warn",
+     "estadoTxt": "Sin confirmar por sismo",
+     "end": "9",
+     "nuevo": true,
+     "note": "Tras el sismo del 9 de octubre, cada alcaldía decide si los hace. La capital no ha anunciado programa."
+    },
+    {
+     "d": "2027-02-14",
+     "name": "Carrera Caminata Año Nuevo Chino, 14.ª edición",
+     "url": "https://www.panamarunners.com/",
+     "where": "Green City, Panamá Norte",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmada"
+    },
+    {
+     "d": "2027-02-18",
+     "name": "The Panama Championship",
+     "url": "https://www.pgatour.com/korn-ferry-tour/tournaments/2027/the-panama-championship/H2027084/overview",
+     "where": "Club de Golf de Panamá · Golf, Korn Ferry Tour",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "21"
+    },
+    {
+     "d": "2027-02-18",
+     "name": "Feria de Veraguas",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Soná, Veraguas",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "28",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-02-18",
+     "name": "Feria Nacional del Búfalo",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Coclesito, Colón",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "21",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-02-25",
+     "name": "Feria de El Copé",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "La Pintada, Coclé · hasta el 1 de marzo",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-02-25",
+     "name": "Feria de San Martín",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "San Martín, Panamá Este · hasta el 1 de marzo",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-02-28",
+     "name": "IRONMAN 70.3 Panamá",
+     "url": "https://www.instagram.com/ironman703panama/",
+     "where": "Ciudad de Panamá · natación en el Canal",
+     "tipo": "deportes",
+     "estado": "warn",
+     "estadoTxt": "Fecha en duda",
+     "note": "Una fuente lo ubica a fines de marzo."
+    },
+    {
+     "d": "2027-03-04",
+     "name": "Feria de Santa Fe de Darién",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Santa Fe, Darién",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "8",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-03-06",
+     "name": "Silvestre Dangond",
+     "url": "https://www.diaadia.com.pa/fama/que-no-se-te-pase-estos-son-los-conciertos-que-pondran-cantar-panama-antes-de-acabar-2026",
+     "where": "Figali Convention Center · Concierto",
+     "tipo": "musica",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true
+    },
+    {
+     "d": "2027-03-11",
+     "name": "Feria Internacional de David",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "David, Chiriquí",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "21",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-03-12",
+     "end": "14",
+     "name": "El Reto del Indio 2027",
+     "url": "https://ultrasignup.com/register.aspx?did=138848",
+     "where": "De Colón a Playa Blanca, Coclé, cruzando El Valle de Antón · Ultra 55K, 105K y 160K",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Inscripción abierta",
+     "nuevo": true,
+     "note": "UltraRaceCalendar también menciona carreras el 20–21 de febrero; confirmar."
+    },
+    {
+     "d": "2027-03-13",
+     "name": "Panama Coast to Coast",
+     "url": "https://ultraracecalendar.com/es/eventos/3369/panama-coast-to-coast/",
+     "where": "Del Caribe al Pacífico · Ultra de aventura",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmada"
+    },
+    {
+     "d": "2027-03-14",
+     "name": "GF Cycling Challenge Panamá",
+     "url": "https://www.instagram.com/granfondocyclingchallenge/",
+     "where": "Ciudad de Panamá · Ciclismo gran fondo",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "note": "Otra fuente dice 7 de marzo en Boquete."
+    },
+    {
+     "d": "2027-03-18",
+     "name": "Feria de San José de Tolé",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Tolé, Chiriquí",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "21",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-03-19",
+     "name": "Feria del Café y los Cítricos de Chitra",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Chitra, Veraguas",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "21",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-03-23",
+     "name": "Expo Orquídeas de Boquete",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Boquete, Chiriquí",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "end": "28",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "d": "2027-03-31",
+     "name": "Feria Nacional de Natá de los Caballeros",
+     "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
+     "where": "Natá, Coclé · hasta el 4 de abril",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    }
+   ],
+   "opps": [
+    {
+     "p": "alta",
+     "ev": "Desfile de Navidad City of Stars (12 dic)",
+     "who": "Bandas, batuteras, carrozas y familias a lo largo de la ruta",
+     "acceso": "Público en la Cinta Costera; pedir a la Alcaldía un punto fijo en la ruta",
+     "contacto": "Alcaldía de Panamá",
+     "when": "Esta semana"
+    },
+    {
+     "p": "alta",
+     "ev": "Carreras de diciembre (5, 6, 13 y 19 dic)",
+     "who": "Corredores, muchos disfrazados, al cruzar la meta",
+     "acceso": "Ruta pública; la zona de meta requiere permiso del organizador",
+     "contacto": "Panama Runners, Santas Race, Carreras Panamá, runningtime507, club PAFRA",
+     "when": "Esta semana"
+    },
+    {
+     "p": "alta",
+     "ev": "Carnavales 2027 (6–9 feb)",
+     "who": "Reinas, comparsas, tunas y miles de personas en los culecos",
+     "acceso": "Público; confirmar primero si cada pueblo los hace tras el sismo",
+     "contacto": "Juntas de carnaval y alcaldías de Las Tablas, Penonomé, Chitré y Panamá",
+     "when": "Diciembre y enero"
+    },
+    {
+     "p": "alta",
+     "ev": "IRONMAN 70.3 Panamá (28 feb)",
+     "who": "Más de 1,500 atletas en natación, bici y meta",
+     "acceso": "La ruta es pública; la meta suele tener fotógrafo oficial, pedir permiso",
+     "contacto": "Organización de IRONMAN 70.3 Panamá",
+     "when": "Diciembre"
+    },
+    {
+     "p": "media",
+     "ev": "Panama Crossroads (28–30 ene)",
+     "who": "Público joven en un festival gratuito al aire libre",
+     "acceso": "Entrada libre en Amador; coordinar con la organización",
+     "contacto": "Organizadores de Panama Crossroads",
+     "when": "Diciembre"
+    },
+    {
+     "p": "media",
+     "ev": "Ferias de Boquete, La Chorrera y David",
+     "who": "Visitantes, reinas de la feria, desfiles y jinetes",
+     "acceso": "Entrada pagada; acordar con el patronato",
+     "contacto": "Patronato de cada feria",
+     "when": "Diciembre para Boquete; enero para David"
+    },
+    {
+     "p": "media",
+     "ev": "New Balance El Valle (16 ene), Triatlón Trillalta (31 ene) y El Reto del Indio (12–14 mar)",
+     "who": "Corredores de trail, ultras y triatletas",
+     "acceso": "Ruta pública; meta con permiso",
+     "contacto": "Panama Trail Running, organizador del triatlón y El Reto del Indio",
+     "when": "Diciembre"
+    },
+    {
+     "p": "baja",
+     "ev": "Conciertos de estadio (Marc Anthony, Rawayana, Reik)",
+     "who": "Miles de asistentes",
+     "acceso": "Con boleto; las cámaras profesionales suelen estar prohibidas",
+     "contacto": "Productora de cada concierto",
+     "when": "Solo con acuerdo previo"
+    },
+    {
+     "p": "baja",
+     "ev": "Torneos y golf (FIBA Sub-16, Panama Championship)",
+     "who": "Atletas y espectadores",
+     "acceso": "Solo prensa acreditada",
+     "contacto": "Fepaba y PGA Tour",
+     "when": "Probablemente cerrado"
+    }
+   ],
+   "sources": [
+    [
+     "Telemetro: desfiles navideños 2026",
+     "https://www.telemetro.com/nacionales/desfiles-navidenos-panama-2026-conoce-las-fechas-y-lugares-las-actividades-diciembre-n6099986"
+    ],
+    [
+     "TVN: Festival City of Stars 2026",
+     "https://www.tvn-2.com/nacionales/festival-navideno-city-of-stars-alcaldia-de-panama_1_2264778.html"
+    ],
+    [
+     "La Estrella: calendario de ferias 2027 (MIDA)",
+     "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550"
+    ],
+    [
+     "La Estrella: conciertos para cerrar 2026",
+     "https://www.laestrella.com.pa/vida-y-cultura/farandula/de-gloria-trevi-a-rawayana-los-conciertos-imperdibles-en-panama-para-cerrar-2026-FN26095536"
+    ],
+    [
+     "Día a Día: conciertos antes de acabar 2026",
+     "https://www.diaadia.com.pa/fama/que-no-se-te-pase-estos-son-los-conciertos-que-pondran-cantar-panama-antes-de-acabar-2026"
+    ],
+    [
+     "Día a Día: Panama Crossroads 2027",
+     "https://www.diaadia.com.pa/fama/milo-j-llega-al-panama-crossroads-2027-que-prepara-tres-dias-de-musica-gastronomia-y"
+    ],
+    [
+     "La Estrella: Panama Jazz Festival 2027",
+     "https://www.laestrella.com.pa/vida-y-cultura/panama-jazz-festival-rendira-homenaje-a-jimmy-maxwell-en-su-24-edicion-LH25005871"
+    ],
+    [
+     "TVN: Carnavales 2027 tras el sismo",
+     "https://www.tvn-2.com/nacionales/carnavales-2027-alcaldes-decidiran-si-realizan-distritos-afectados-terremoto_1_2270205.html"
+    ],
+    [
+     "Metro Libre: Caldo Deportivo 30 nov 2026",
+     "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838"
+    ],
+    [
+     "Panama Runners Association",
+     "https://www.panamarunners.com/"
+    ],
+    [
+     "Carreras Panamá",
+     "https://www.carreraspanama.com/"
+    ],
+    [
+     "Instagram: Santas Race",
+     "https://www.instagram.com/santasrace/"
+    ],
+    [
+     "Instagram: IRONMAN 70.3 Panamá",
+     "https://www.instagram.com/ironman703panama/"
+    ],
+    [
+     "Autódromo Panamá",
+     "https://autodromopanama.com/"
+    ],
+    [
+     "FIBA: Clasificatorio Sub-16 Femenino",
+     "https://about.fiba.basketball/es/news/fiba-u16-womens-americup-2027-centrobasket-qualifiers-participating-teams-full-schedule"
+    ],
+    [
+     "PGA Tour: The Panama Championship 2027",
+     "https://www.pgatour.com/korn-ferry-tour/tournaments/2027/the-panama-championship/H2027084/overview"
+    ],
+    [
+     "Papaya25: calendario de eventos deportivos",
+     "https://papaya25.info/calendario.php"
+    ],
+    [
+     "Christmas Night Run Fest 2026",
+     "https://carrerasnocturnaspty.com/"
+    ],
+    [
+     "Santa's Race 2026",
+     "https://www.santasrace.com/"
+    ],
+    [
+     "UltraSignup: El Reto del Indio 2027",
+     "https://ultrasignup.com/register.aspx?did=138848"
+    ]
    ]
   },
-  {
-   "when": "6–9 FEB 2027 · LAS TABLAS, PENONOMÉ, CAPITAL",
-   "title": "Carnavales 2027",
-   "text": "Cuatro días de culecos, reinas y desfiles; el evento más fotografiado del año.",
-   "bullets": [
-    "Miles de personas mojadas y disfrazadas",
-    "Las Tablas y la capital aún no confirman tras el sismo",
-    "Seguir el anuncio de cada alcaldía"
+  "ve": {
+   "nombre": "Venezuela",
+   "alcance": "Caracas, Miranda, Carabobo y Aragua",
+   "zonas": {
+    "caracas": "Caracas",
+    "miranda": "Miranda",
+    "carabobo": "Carabobo",
+    "aragua": "Aragua"
+   },
+   "lead": "De aquí a fin de marzo hay 44 eventos públicos en Caracas, Miranda, Carabobo y Aragua. Los mejores para Flashea son el Maratón CAF (21 feb, unos 8.000 corredores) y la Semana Santa en Caracas. Muchos organizadores aún no publican sus fechas, así que buena parte está por confirmar.",
+   "stats": [
+    {
+     "n": "44",
+     "t": "eventos con fecha (dic–mar)"
+    },
+    {
+     "n": "4",
+     "t": "oportunidades de prioridad alta"
+    },
+    {
+     "n": "6 feb",
+     "t": "el día más cargado: 4 eventos"
+    },
+    {
+     "n": "10",
+     "t": "con fecha confirmada"
+    }
+   ],
+   "picks": [
+    {
+     "when": "21 FEB 2027 · CARACAS, DESDE LOS CAOBOS",
+     "title": "Maratón CAF Caracas 2027",
+     "text": "La carrera más grande del país, con 42K y 21K por Libertador, Chacao, Baruta y Sucre.",
+     "bullets": [
+      "Unos 8.000 corredores: cada uno quiere su foto",
+      "Ruta larga: fotógrafos en varios kilómetros y en la meta",
+      "Contactar al comité antes del cierre de inscripciones (14 dic)"
+     ]
+    },
+    {
+     "when": "16–26 MAR 2027 · CHACAO, CENTRO Y PETARE",
+     "title": "Semana Santa en Caracas",
+     "text": "Los Palmeros de Chacao, la procesión del Nazareno de San Pablo y el Vía Crucis viviente de Petare.",
+     "bullets": [
+      "Multitudes en la calle, sin entrada",
+      "Tres eventos en una semana",
+      "Fechas litúrgicas: rutas por confirmar en febrero"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "d": "2026-12-01",
+     "name": "LVBP: clásicos Leones vs. Magallanes y juegos de Tigres",
+     "url": "https://lapatilla.com/2026/11/18/magallanes-leones-extrainnings-odor-record-asistencia-monumental/",
+     "where": "Monumental (La Rinconada, Caracas), José Bernardo Pérez (Valencia) y José Pérez Colmenares (Maracay) · temporada regular hasta el 27 dic",
+     "tipo": "deportes",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "27",
+     "note": "El clásico del 17 nov llevó 39.031 personas al Monumental. Fechas de cada juego en lvbp.com."
+    },
+    {
+     "d": "2026-12-01",
+     "name": "Navidad en Los Próceres (programa del Gobierno)",
+     "url": "https://www.telesurtv.net/venezuela-bienvenida-navidad-festival/",
+     "where": "Paseo Los Próceres, Libertador, Caracas · conciertos gratis, parrandas y gaitas",
+     "tipo": "fiestas",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "31",
+     "note": "La programación sigue todo diciembre, pero sin fechas por día."
+    },
+    {
+     "d": "2026-12-01",
+     "name": "Navidad en Valencia: alumbrado de la Gobernación",
+     "url": "https://lapatilla.com/2026/11/17/en-medio-de-los-apagones-lacava-encendio-la-navidad-en-valencia-con-plantas-electricas/",
+     "where": "Valencia, Carabobo · actividades navideñas en plazas",
+     "tipo": "fiestas",
+     "zona": "carabobo",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "31",
+     "note": "Encendido el 17 nov con plantas eléctricas por los apagones. Agenda por día sin publicar."
+    },
+    {
+     "d": "2026-12-04",
+     "name": "Cusica Fest 2026, 5.ª edición",
+     "url": "https://eldiario.com/2026/06/15/cusica-fest-2026/",
+     "where": "Campo de fútbol de la USB, Sartenejas, Baruta, Miranda · Sebastián Yatra, Diplo, Lasso, Mau y Ricky",
+     "tipo": "musica",
+     "zona": "miranda",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "end": "5"
+    },
+    {
+     "d": "2026-12-04",
+     "name": "Top Speed Venezuela, final de arrancones",
+     "url": "https://www.notitarde.com.ve/espectaculos/75962/top-speed-venezuela-calienta-el-asfalto-con-ambiciosos-eventos-que-haran-historia",
+     "where": "Aeropuerto La Carlota, Caracas · cuarto de milla y exhibición de autos",
+     "tipo": "motor",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "6",
+     "note": "La final de 2025 fue del 4 al 7 dic en La Carlota; calendario 2026 sin publicar. Preguntar a @topspeedvzla."
+    },
+    {
+     "d": "2026-12-04",
+     "name": "Porfi Baloa y sus Adolescentes",
+     "url": "https://eldiario.com/2026/09/24/conciertos-porfi-baloa-2026/",
+     "where": "Terraza del CCCT, Chuao, Baruta, Miranda · Salsa",
+     "tipo": "musica",
+     "zona": "miranda",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true
+    },
+    {
+     "d": "2026-12-05",
+     "name": "Fitness Tour Caracas 2026",
+     "url": "https://hipereventos.com/eventos/fitness-tour-caracas-2026",
+     "where": "Universidad Metropolitana, Sucre, Miranda · Caminata 5K gratis, 6:00 p.m., 500 cupos",
+     "tipo": "deportes",
+     "zona": "miranda",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true
+    },
+    {
+     "d": "2026-12-05",
+     "name": "Encendido navideño de Chacao",
+     "url": "https://www.ntn24.com/noticias-actualidad/comenzo-la-navidad-en-chacao-con-el-encendido-de-luces-en-la-plaza-francia-de-altamira-388079",
+     "where": "Plaza Francia de Altamira, Chacao, Miranda · conciertos en plazas",
+     "tipo": "fiestas",
+     "zona": "miranda",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "note": "Solo hay datos de años anteriores; fecha aproximada."
+    },
+    {
+     "d": "2026-12-12",
+     "name": "Morat, Ya Es Mañana World Tour",
+     "url": "https://eldiario.com/2026/08/31/morat-conciertos-caracas/",
+     "where": "Universidad Simón Bolívar, Baruta, Miranda · dos noches",
+     "tipo": "musica",
+     "zona": "miranda",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "end": "13"
+    },
+    {
+     "d": "2026-12-12",
+     "name": "El Calvario Puertas Abiertas",
+     "url": "https://www.ntn24.com/noticias-actualidad/parranda-proyeccion-fotografica-y-gastronomia-llegaran-al-calvario-puertas-abiertas-el-colorido-barrio-de-el-hatillo-529649",
+     "where": "Pueblo de El Hatillo, Miranda · caminata, parranda nocturna y gastronomía",
+     "tipo": "fiestas",
+     "zona": "miranda",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "note": "Inicio de la Navidad en El Hatillo; lleva unos 10 años. Fecha 2026 sin publicar."
+    },
+    {
+     "d": "2026-12-12",
+     "name": "Campeonato Venezolano de Automovilismo, cierre de temporada",
+     "url": "https://meridiano.net/motores/turagua-definira-los-titulos-del-campeonato-venezolano-de-automovilismo-2026111220580",
+     "where": "Autódromo de Turagua, cerca de Maracay, Aragua · se definen los títulos",
+     "tipo": "motor",
+     "zona": "aragua",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "end": "13"
+    },
+    {
+     "d": "2026-12-13",
+     "name": "La Guaira Homeclub «Corremos por la vida»",
+     "url": "https://hipereventos.com/eventos/la-guaira-homeclub-corremos-por-la-vida",
+     "where": "Estadio Universitario (UCV), Libertador, Caracas · 10K y 5K, 7:00 a.m., unos 2.700 cupos",
+     "tipo": "deportes",
+     "zona": "caracas",
+     "estado": "ok",
+     "estadoTxt": "Inscripción abierta",
+     "nuevo": true
+    },
+    {
+     "d": "2026-12-16",
+     "name": "Misas de aguinaldo y patinatas",
+     "url": "https://eldiario.com/2020/12/17/comenzaron-misas-aguinaldo-caracas/",
+     "where": "Parroquias y plazas de Caracas y Miranda · madrugadas con patines y parrandas",
+     "tipo": "fiestas",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "24",
+     "note": "Tradición fija del 16 al 24 dic; agenda 2026 sin publicar. Muchos niños: cuidar la venta de fotos de menores."
+    },
+    {
+     "d": "2026-12-17",
+     "name": "Pastores del Niño de El Limón, 112.º año",
+     "url": "https://fundacionbigott.org/danza-pastores-el-limon/",
+     "where": "El Limón, Mario Briceño Iragorry, Aragua · más de 300 pastores bailan por las calles",
+     "tipo": "tradiciones",
+     "zona": "aragua",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "20",
+     "note": "En 2025 fue del 18 al 21 dic; la danza principal sería el sábado 19. Bien de Interés Cultural."
+    },
+    {
+     "d": "2026-12-29",
+     "name": "LVBP: Serie del Comodín",
+     "url": "https://www.archyde.com/lvbp-opens-2026-2027-season-on-october-12-with-new-rules/",
+     "where": "Caracas, Valencia o Maracay, según quién clasifique",
+     "tipo": "deportes",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "30"
+    },
+    {
+     "d": "2026-12-31",
+     "name": "Fin de año en Plaza Francia de Altamira",
+     "url": "https://eldiario.com/2025/12/30/vias-cerradas-en-chacao-celebracion-de-fin-de-ano-altamira/",
+     "where": "Plaza Francia, Chacao, Miranda · desde las 7:00 p.m.",
+     "tipo": "fiestas",
+     "zona": "miranda",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "note": "Se hizo en 2024 y 2025; anuncio de 2026 pendiente."
+    },
+    {
+     "d": "2026-12-31",
+     "name": "Fin de año en el centro de Caracas",
+     "url": "https://eldiario.com/2024/12/31/conciertos-de-fin-de-ano-en-caracas/",
+     "where": "Plaza Diego Ibarra y Plaza Bolívar, Libertador, Caracas · conciertos de la Alcaldía",
+     "tipo": "fiestas",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "note": "Solo hay datos de años anteriores."
+    },
+    {
+     "d": "2027-01-02",
+     "name": "LVBP: Round Robin",
+     "url": "https://www.archyde.com/lvbp-opens-2026-2027-season-on-october-12-with-new-rules/",
+     "where": "Caracas, Valencia o Maracay, según los clasificados · 16 juegos por equipo",
+     "tipo": "deportes",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "25",
+     "note": "Fecha de cierre estimada."
+    },
+    {
+     "d": "2027-01-06",
+     "name": "Bajada de los Reyes Magos",
+     "url": "https://eldiario.com/2026/01/02/anunciaron-cierre-avenida-urdaneta-de-caracas/",
+     "where": "Plaza Bolívar, Catedral, Caracas · en 2026 fue a las 3:00 p.m., con carruchada el 3 de enero",
+     "tipo": "tradiciones",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "note": "Se repite cada año; 2027 sin anunciar."
+    },
+    {
+     "d": "2027-01-14",
+     "name": "Divina Pastora en Caracas",
+     "url": "https://eldiario.com/2026/01/13/cronograma-celebracion-de-la-divina-pastora-en-caracas/",
+     "where": "Caracas · procesión y misas",
+     "tipo": "tradiciones",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true
+    },
+    {
+     "d": "2027-01-16",
+     "name": "Shakira, Las Mujeres Ya No Lloran World Tour",
+     "url": "https://eldiario.com/2026/11/12/shakira-concierto-venezuela-2027/",
+     "where": "Estadio Monumental, La Rinconada, Caracas · unas 50.000 personas por noche",
+     "tipo": "musica",
+     "zona": "caracas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "end": "17"
+    },
+    {
+     "d": "2027-01-16",
+     "name": "Fiesta de San Sebastián",
+     "url": "https://www.ecured.cu/Fiestas_tradicionales_de_Aragua",
+     "where": "Ocumare de la Costa, Aragua · fiesta patronal",
+     "tipo": "tradiciones",
+     "zona": "aragua",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "22",
+     "note": "Fecha tradicional; programa sin publicar."
+    },
+    {
+     "d": "2027-01-26",
+     "name": "LVBP: Serie Final",
+     "url": "https://www.archyde.com/lvbp-opens-2026-2027-season-on-october-12-with-new-rules/",
+     "where": "Caracas, Valencia o Maracay · al mejor de siete",
+     "tipo": "deportes",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "31",
+     "note": "Fecha estimada: debe terminar antes de la Serie del Caribe (1–7 feb, México)."
+    },
+    {
+     "d": "2027-01-29",
+     "name": "Liga FUTVE 2027: inicio del Apertura",
+     "url": "https://en.wikipedia.org/wiki/2026_Liga_FUTVE",
+     "where": "Olímpico UCV y Brígido Iriarte (Caracas), Misael Delgado (Valencia)",
+     "tipo": "deportes",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "note": "La temporada 2026 empezó el 29 ene; calendario 2027 sin publicar."
+    },
+    {
+     "d": "2027-02-02",
+     "name": "Virgen de La Candelaria: procesión",
+     "url": "https://eldiario.com/2026/02/02/celebracion-la-virgen-la-candelaria-caracas-cronograma-actividades/",
+     "where": "Parroquia La Candelaria, Caracas · procesión por las calles",
+     "tipo": "tradiciones",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true
+    },
+    {
+     "d": "2027-02-04",
+     "name": "Marc Anthony, The Last Dance",
+     "url": "https://eldiario.com/2026/11/11/marc-anthony-caracas-2027/",
+     "where": "Estadio Universitario UCV, Caracas · primer concierto en Venezuela en 13 años",
+     "tipo": "musica",
+     "zona": "caracas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true
+    },
+    {
+     "d": "2027-02-06",
+     "name": "Carnavales de Caracas",
+     "url": "https://www.tves.gob.ve/caracas-cierra-con-exito-rotundo-los-carnavales-en-paz-2026/",
+     "where": "Paseo Los Próceres y rutas en las 22 parroquias · comparsas y carrozas",
+     "tipo": "tradiciones",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "9",
+     "note": "En 2026 hubo versiones distintas sobre el desfile de carrozas; formato por confirmar."
+    },
+    {
+     "d": "2027-02-06",
+     "name": "Carnavales «Valencia Te Quiero»",
+     "url": "https://www.alcaldiadevalencia.gob.ve/2082-carnavales-valencia-te-quiero-2026-identidad-nacional,-paz-y-sano-compartir-para-toda-la-familia.html",
+     "where": "Av. Bolívar Norte (sábado) y Av. Sesquicentenaria (domingo), Valencia · unas 20 carrozas y 50 comparsas",
+     "tipo": "tradiciones",
+     "zona": "carabobo",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "7",
+     "note": "En 2026 fue el fin de semana antes de Carnaval; 2027 podría caer el 6–7 feb.",
+     "fuente": "Fecha estimada según la edición 2026; el organizador aún no publica la de 2027"
+    },
+    {
+     "d": "2027-02-06",
+     "name": "Carnaval en las playas de Miranda",
+     "url": "https://eldiario.com/2026/02/18/cerca-de-7-millones-temporadistas-en-carnaval/",
+     "where": "Higuerote, Los Totumos y Puerto Francés, Brión, Miranda",
+     "tipo": "fiestas",
+     "zona": "miranda",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "9",
+     "note": "En 2026 la costa de Miranda llegó a 94 % de ocupación."
+    },
+    {
+     "d": "2027-02-06",
+     "name": "Carnaval en las playas de Aragua",
+     "url": "https://eldiario.com/2026/02/05/carnavales-2026-venezuela-paquetes-viaje/",
+     "where": "Choroní (Girardot) y Ocumare de la Costa, Aragua",
+     "tipo": "fiestas",
+     "zona": "aragua",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "9"
+    },
+    {
+     "d": "2027-02-07",
+     "name": "Carnavales Turísticos de Puerto Cabello: gran desfile",
+     "url": "https://lacalle.com.ve/carnavales-puerto-cabello-2026-cronograma-de-desfiles-y-guia-de-precios-en-playas-lanchas-y-comida/",
+     "where": "Av. La Paz desde La Belisa, Puerto Cabello, Carabobo · más de 40 carrozas",
+     "tipo": "tradiciones",
+     "zona": "carabobo",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "note": "Desfile escolar el jueves y reina el sábado.",
+     "fuente": "Fecha estimada según la edición 2026; el organizador aún no publica la de 2027"
+    },
+    {
+     "d": "2027-02-07",
+     "name": "Carnaval de Brión: desfile de comparsas",
+     "url": "http://www.miranda.gob.ve/index.php/en-higuerote-unifican-esfuerzos-para-recibir-turistas-en-carnavales-2026-2/",
+     "where": "Higuerote y Tacarigua de Brión, Miranda",
+     "tipo": "tradiciones",
+     "zona": "miranda",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "fuente": "Fecha estimada según la edición 2026; el organizador aún no publica la de 2027"
+    },
+    {
+     "d": "2027-02-08",
+     "name": "Desfile de Carnaval de Los Teques",
+     "url": "https://www.prensa-latina.cu/?p=1709962",
+     "where": "Los Teques, Guaicaipuro, Miranda · desfile escolar con disfraces",
+     "tipo": "tradiciones",
+     "zona": "miranda",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "9",
+     "fuente": "Fecha estimada según la edición 2026; el organizador aún no publica la de 2027"
+    },
+    {
+     "d": "2027-02-09",
+     "name": "Carnaval de Aragua: desfile de carrozas",
+     "url": "https://www.notitarde.com.ve/cultura/94663/el-tom-se-viste-de-gala-con-el-calendario-de-carnaval-en-maracay",
+     "where": "Av. Miranda, Maracay, Aragua · la final de la reina sería el sábado 6 en el TOM",
+     "tipo": "tradiciones",
+     "zona": "aragua",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "fuente": "Fecha estimada según la edición 2026; el organizador aún no publica la de 2027"
+    },
+    {
+     "d": "2027-02-09",
+     "name": "Serie de las Américas 2027",
+     "url": "https://worldbaseball.com/the-serie-de-las-americas-will-return-to-venezuela-in-2027",
+     "where": "Monumental y Estadio Universitario, Caracas · béisbol, 10 países",
+     "tipo": "deportes",
+     "zona": "caracas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "end": "15"
+    },
+    {
+     "d": "2027-02-14",
+     "name": "Chyno y Nacho, gira Radio Venezuela",
+     "url": "https://www.ntn24.com/noticias-entretenimiento/chino-y-nacho-vuelven-a-venezuela-tras-10-anos-ya-hay-fecha-para-el-comienzo-de-su-gira-667274",
+     "where": "Wynwood Park, Valencia, Carabobo · primer show en el país en 10 años",
+     "tipo": "musica",
+     "zona": "carabobo",
+     "estado": "warn",
+     "estadoTxt": "Lugar por confirmar",
+     "nuevo": true
+    },
+    {
+     "d": "2027-02-21",
+     "name": "Maratón CAF Caracas 2027, 11.ª edición",
+     "url": "https://www.ntn24.com/noticias-actualidad/prueba-maraton-esperan-8-000-corredores-regresara-caracas-febrero-2027-esta-fecha-inicio-inscripciones-658657",
+     "where": "Sale de Los Caobos y pasa por Libertador, Chacao, Baruta y Sucre · 42K y 21K, unos 8.000 corredores",
+     "tipo": "deportes",
+     "zona": "caracas",
+     "estado": "ok",
+     "estadoTxt": "Inscripción hasta el 14 dic",
+     "nuevo": true,
+     "note": "Una fuente dice 7 feb; NTN24 y otras dos dicen 21 feb."
+    },
+    {
+     "d": "2027-02-25",
+     "name": "Los Mesoneros",
+     "url": "https://eldiario.com/2026/11/02/los-mesoneros-concierto-venezuela/",
+     "where": "Pepsi Music Hall, CC Concresa, Baruta, Miranda",
+     "tipo": "musica",
+     "zona": "miranda",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true
+    },
+    {
+     "d": "2027-03-07",
+     "name": "Bajada del Nazareno de San Pablo",
+     "url": "https://eldiario.com/2026/03/15/feligreses-acompanaron-la-tradicional-bajada-del-nazareno-de-san-pablo/",
+     "where": "Basílica de Santa Teresa, Caracas",
+     "tipo": "tradiciones",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "note": "Tres domingos antes de Pascua, como en 2026."
+    },
+    {
+     "d": "2027-03-12",
+     "name": "Ferias de San José y aniversario de Maracay",
+     "url": "https://prensamercosur.org/2024/02/22/impuestas-bandas-a-candidatas-de-la-50ma-ferias-de-san-jose/",
+     "where": "Maracay, Girardot, Aragua · reinas, desfiles, comparsas y conciertos",
+     "tipo": "fiestas",
+     "zona": "aragua",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "22",
+     "note": "San José es el 19 de marzo; rango estimado."
+    },
+    {
+     "d": "2027-03-16",
+     "name": "Palmeros de Chacao",
+     "url": "https://eldiario.com/2025/04/13/que-la-palma-te-acompane-tradicion-chacao-perdura-en-el-tiempo/",
+     "where": "Suben al Ávila y bajan con la palma a la Plaza Bolívar de Chacao, Miranda · unos 500 palmeros; bajada el sábado 20 en la mañana",
+     "tipo": "tradiciones",
+     "zona": "miranda",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "end": "21",
+     "note": "Fechas según Domingo de Ramos (21 mar)."
+    },
+    {
+     "d": "2027-03-24",
+     "name": "Procesión del Nazareno de San Pablo",
+     "url": "https://eldiario.com/2026/03/25/nazareno-de-san-pablo-misa-procesion-caracas/",
+     "where": "Basílica de Santa Teresa y casco histórico, Caracas · Miércoles Santo, multitudes de morado",
+     "tipo": "tradiciones",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Ruta por confirmar",
+     "nuevo": true
+    },
+    {
+     "d": "2027-03-26",
+     "name": "Vía Crucis viviente de Petare, 41.ª edición",
+     "url": "https://eldiario.com/2026/04/04/viacrucis-en-petare-pasion-llego-puertas-del-cielo/",
+     "where": "Barrio El Nazareno a la Cruz de El Morro, Petare, Sucre, Miranda · Viernes Santo, 3:00 p.m.",
+     "tipo": "tradiciones",
+     "zona": "miranda",
+     "estado": "warn",
+     "estadoTxt": "Fecha litúrgica",
+     "nuevo": true
+    },
+    {
+     "d": "2027-03-28",
+     "name": "Solo Chicas 5K, 2.ª edición",
+     "url": "https://www.runnersvenezuela.com/",
+     "where": "Valencia, Carabobo · 5K solo para mujeres; 800 cupos en 2026",
+     "tipo": "deportes",
+     "zona": "carabobo",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "nuevo": true,
+     "note": "La primera fue el 29 mar 2026."
+    }
+   ],
+   "opps": [
+    {
+     "p": "alta",
+     "ev": "Maratón CAF Caracas (21 feb)",
+     "who": "Unos 8.000 corredores de 42K y 21K",
+     "acceso": "Ruta pública por cuatro municipios; meta con permiso del organizador",
+     "contacto": "Comité del Maratón CAF e Hipereventos",
+     "when": "Diciembre (inscripciones cierran el 14 dic)"
+    },
+    {
+     "p": "alta",
+     "ev": "Semana Santa en Caracas (16–26 mar)",
+     "who": "Miles de feligreses de morado, palmeros y actores del Vía Crucis",
+     "acceso": "Público en la calle",
+     "contacto": "Basílica de Santa Teresa, parroquia San José de Chacao y organizadores del Vía Crucis de Petare",
+     "when": "Febrero"
+    },
+    {
+     "p": "alta",
+     "ev": "Carnavales de Valencia, Puerto Cabello, Maracay y Caracas (6–9 feb)",
+     "who": "Comparsas, reinas, carrozas y familias disfrazadas",
+     "acceso": "Público en las avenidas",
+     "contacto": "Alcaldías de Valencia, Puerto Cabello, Girardot y Caracas",
+     "when": "Enero"
+    },
+    {
+     "p": "alta",
+     "ev": "La Guaira Homeclub 10K y 5K (13 dic)",
+     "who": "Unos 2.700 corredores",
+     "acceso": "Salida y meta en la UCV; pedir permiso al organizador",
+     "contacto": "Hipereventos y el club La Guaira",
+     "when": "Esta semana"
+    },
+    {
+     "p": "media",
+     "ev": "Pastores del Niño de El Limón (17–20 dic)",
+     "who": "Más de 300 pastores y pastorcitas, y sus familias",
+     "acceso": "Público en las calles de El Limón",
+     "contacto": "Agrupación de Pastores de El Limón y Alcaldía de Mario Briceño Iragorry",
+     "when": "Esta semana; hay muchos niños"
+    },
+    {
+     "p": "media",
+     "ev": "Navidad y fin de año en Altamira, El Hatillo y Los Próceres",
+     "who": "Familias y grupos en plazas",
+     "acceso": "Público",
+     "contacto": "Alcaldías de Chacao, El Hatillo y Caracas",
+     "when": "Esta semana"
+    },
+    {
+     "p": "media",
+     "ev": "Ferias de San José, Maracay (marzo)",
+     "who": "Reinas, comparsas y público de conciertos",
+     "acceso": "Mezcla de calle y recintos",
+     "contacto": "Alcaldía de Girardot",
+     "when": "Febrero"
+    },
+    {
+     "p": "baja",
+     "ev": "Conciertos (Shakira, Marc Anthony, Morat, Cusica Fest)",
+     "who": "Decenas de miles de asistentes",
+     "acceso": "Con entrada; cámaras profesionales prohibidas sin acreditación",
+     "contacto": "Cúsica y MiTickera",
+     "when": "Solo con acuerdo previo"
+    },
+    {
+     "p": "baja",
+     "ev": "Béisbol: final LVBP y Serie de las Américas",
+     "who": "Aficionados en la tribuna",
+     "acceso": "Solo prensa acreditada",
+     "contacto": "LVBP y los equipos",
+     "when": "Probablemente cerrado"
+    }
+   ],
+   "sources": [
+    [
+     "NTN24: Maratón CAF 2027",
+     "https://www.ntn24.com/noticias-actualidad/prueba-maraton-esperan-8-000-corredores-regresara-caracas-febrero-2027-esta-fecha-inicio-inscripciones-658657"
+    ],
+    [
+     "Hipereventos: calendario de carreras",
+     "https://hipereventos.com/"
+    ],
+    [
+     "Runners Venezuela",
+     "https://www.runnersvenezuela.com/"
+    ],
+    [
+     "Archyde: calendario LVBP 2026-2027",
+     "https://www.archyde.com/lvbp-opens-2026-2027-season-on-october-12-with-new-rules/"
+    ],
+    [
+     "World Baseball: Serie de las Américas 2027",
+     "https://worldbaseball.com/the-serie-de-las-americas-will-return-to-venezuela-in-2027"
+    ],
+    [
+     "El Diario: Shakira en Caracas 2027",
+     "https://eldiario.com/2026/11/12/shakira-concierto-venezuela-2027/"
+    ],
+    [
+     "El Diario: Marc Anthony en Caracas 2027",
+     "https://eldiario.com/2026/11/11/marc-anthony-caracas-2027/"
+    ],
+    [
+     "El Diario: Cusica Fest 2026",
+     "https://eldiario.com/2026/06/15/cusica-fest-2026/"
+    ],
+    [
+     "Alcaldía de Valencia: Carnavales 2026",
+     "https://www.alcaldiadevalencia.gob.ve/2082-carnavales-valencia-te-quiero-2026-identidad-nacional,-paz-y-sano-compartir-para-toda-la-familia.html"
+    ],
+    [
+     "La Calle: Carnavales de Puerto Cabello 2026",
+     "https://lacalle.com.ve/carnavales-puerto-cabello-2026-cronograma-de-desfiles-y-guia-de-precios-en-playas-lanchas-y-comida/"
+    ],
+    [
+     "Notitarde: Carnaval en Maracay",
+     "https://www.notitarde.com.ve/cultura/94663/el-tom-se-viste-de-gala-con-el-calendario-de-carnaval-en-maracay"
+    ],
+    [
+     "Fundación Bigott: Pastores de El Limón",
+     "https://fundacionbigott.org/danza-pastores-el-limon/"
+    ],
+    [
+     "El Diario: Nazareno de San Pablo",
+     "https://eldiario.com/2026/03/25/nazareno-de-san-pablo-misa-procesion-caracas/"
+    ],
+    [
+     "El Diario: Vía Crucis de Petare",
+     "https://eldiario.com/2026/04/04/viacrucis-en-petare-pasion-llego-puertas-del-cielo/"
+    ],
+    [
+     "Meridiano: cierre del automovilismo en Turagua",
+     "https://meridiano.net/motores/turagua-definira-los-titulos-del-campeonato-venezolano-de-automovilismo-2026111220580"
+    ]
    ]
   }
- ],
- "events": [
-  {
-   "d": "2026-12-05",
-   "name": "Christmas Night Run",
-   "url": "https://carrerasnocturnaspty.com/",
-   "where": "Calzada de Amador · 5K recreativo, 6:30 p.m.",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmada",
-   "nuevo": true,
-   "note": "Carreras Panamá lo ubica en los estacionamientos de Canal House, Amador."
-  },
-  {
-   "d": "2026-12-05",
-   "name": "WBA Future Champions, 9.ª edición",
-   "url": "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838",
-   "where": "Gimnasio Atheyna Bylon, Cinta Costera · Boxeo juvenil, 3:00 p.m.",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true,
-   "fuente": "Nota breve en Caldo Deportivo, Metro Libre (30 nov 2026); sin página propia del evento"
-  },
-  {
-   "d": "2026-12-05",
-   "name": "Circuito Veraguas Sunset Run 2026",
-   "url": "https://www.runningtime507.com",
-   "where": "Los Hatillos de La Colorada, Santiago de Veraguas · 5:00 p.m.",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Inscripción hasta el 3 dic",
-   "nuevo": true,
-   "fuente": "Inscripción en runningtime507.com; anunciada en Caldo Deportivo, Metro Libre (30 nov 2026)"
-  },
-  {
-   "d": "2026-12-05",
-   "name": "TABOGAZO 2026, 9.ª edición",
-   "url": "https://papaya25.info/events/tabogazo-2026",
-   "where": "WAA Panamá Blue Hub, Veracruz · 6:30 a.m.",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true,
-   "fuente": "Calendario de Papaya25; sin página propia del organizador"
-  },
-  {
-   "d": "2026-12-06",
-   "name": "Media Maratón de Las Tablas",
-   "url": "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838",
-   "where": "Las Tablas, Los Santos · 21K; también centro de acopio para damnificados del sismo",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true,
-   "fuente": "Nota breve en Caldo Deportivo, Metro Libre (30 nov 2026); sin página propia del evento"
-  },
-  {
-   "d": "2026-12-06",
-   "name": "Encendido del árbol navideño",
-   "url": "https://www.tvn-2.com/nacionales/festival-navideno-city-of-stars-alcaldia-de-panama_1_2264778.html",
-   "where": "Mirador del Pacífico, Cinta Costera · y encendido en 35 parques de corregimientos",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true
-  },
-  {
-   "d": "2026-12-06",
-   "name": "Campeonato PAFRA de diciembre",
-   "url": "https://www.instagram.com/clubatletpaframarcapasos/",
-   "where": "Clayton · 2K, 3K, 5K, 8K y 10K, 7:00 a.m.",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true,
-   "fuente": "Listado en el calendario de Papaya25; inscripción por Instagram del club"
-  },
-  {
-   "d": "2026-12-07",
-   "name": "Marc Anthony, Wisin, Eddy Herrera y Los Rabanes",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/farandula/de-gloria-trevi-a-rawayana-los-conciertos-imperdibles-en-panama-para-cerrar-2026-FN26095536",
-   "where": "Estadio Rommel Fernández · Concierto por el Día de las Madres",
-   "tipo": "musica",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true
-  },
-  {
-   "d": "2026-12-09",
-   "name": "Clasificatorio FIBA AmeriCup Sub-16 Femenino",
-   "url": "https://about.fiba.basketball/es/news/fiba-u16-womens-americup-2027-centrobasket-qualifiers-participating-teams-full-schedule",
-   "where": "Ciudad de Panamá · Baloncesto, 5 selecciones",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "13"
-  },
-  {
-   "d": "2026-12-10",
-   "name": "Rawayana",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/farandula/de-gloria-trevi-a-rawayana-los-conciertos-imperdibles-en-panama-para-cerrar-2026-FN26095536",
-   "where": "Estadio Rommel Fernández · Concierto",
-   "tipo": "musica",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true
-  },
-  {
-   "d": "2026-12-12",
-   "name": "Desfile de Navidad City of Stars",
-   "url": "https://www.telemetro.com/nacionales/desfiles-navidenos-panama-2026-conoce-las-fechas-y-lugares-las-actividades-diciembre-n6099986",
-   "where": "Cinta Costera, del Mercado de Mariscos a la Plaza de la Democracia · 3:00 p.m.",
-   "tipo": "tradiciones",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true,
-   "note": "Cierre vial desde las 10:00 p.m. del 11 dic hasta las 5:00 a.m. del 13 dic."
-  },
-  {
-   "d": "2026-12-13",
-   "name": "Santas Race, 15.ª edición",
-   "url": "https://www.santasrace.com/",
-   "where": "Ciudad del Saber · 5K carrera y caminata, 7:00 a.m.",
-   "tipo": "deportes",
-   "estado": "warn",
-   "estadoTxt": "Agotada según Papaya25",
-   "nuevo": true,
-   "note": "El sitio oficial aún vende números ($10) sin decir que esté agotada; confirmar."
-  },
-  {
-   "d": "2026-12-13",
-   "name": "Carrera Navideña Penonomé",
-   "url": "https://www.panamarunners.com/v2/?e=185",
-   "where": "El Retorno, Penonomé · 5K, 1K, 0.5K, 6:30 a.m.",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmada",
-   "nuevo": true
-  },
-  {
-   "d": "2026-12-13",
-   "name": "Fitness Challenge Panamá",
-   "url": "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838",
-   "where": "Atheyna Bylon, Cinta Costera 1 · Fuerza y habilidad",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true,
-   "fuente": "Nota breve en Caldo Deportivo, Metro Libre (30 nov 2026); sin página propia del evento"
-  },
-  {
-   "d": "2026-12-13",
-   "name": "Campeonato Nacional 4x4, semifinales",
-   "url": "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838",
-   "where": "Pista La Cañada, Ocú · 9:00 a.m. · 4, 6 y 8 cilindros",
-   "tipo": "motor",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true,
-   "fuente": "Nota breve en Caldo Deportivo, Metro Libre (30 nov 2026); sin página propia del evento"
-  },
-  {
-   "d": "2026-12-13",
-   "name": "Carrera Subteniente Rolando Martínez",
-   "url": "https://papaya25.info/events/carrera-subteniente-rolando-martinez",
-   "where": "Plaza V Centenario · 6:30 a.m.",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmada",
-   "nuevo": true,
-   "fuente": "Calendario de Papaya25; sin página propia del organizador"
-  },
-  {
-   "d": "2026-12-19",
-   "name": "Desfile navideño de San Miguelito",
-   "url": "https://www.telemetro.com/nacionales/desfiles-navidenos-panama-2026-conoce-las-fechas-y-lugares-las-actividades-diciembre-n6099986",
-   "where": "De Moya a Los Andes · 4:00 p.m.",
-   "tipo": "tradiciones",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true
-  },
-  {
-   "d": "2026-12-19",
-   "name": "Desfile navideño de Arraiján",
-   "url": "https://www.telemetro.com/nacionales/desfiles-navidenos-panama-2026-conoce-las-fechas-y-lugares-las-actividades-diciembre-n6099986",
-   "where": "Arraiján (ruta sin publicar) · 4:00 p.m.",
-   "tipo": "tradiciones",
-   "estado": "warn",
-   "estadoTxt": "Ruta por confirmar",
-   "nuevo": true
-  },
-  {
-   "d": "2026-12-19",
-   "name": "Christmas Night Run Jamón & Pavo",
-   "url": "https://www.panamarunners.com/",
-   "where": "Cinta Costera 3 · 5K, 1K",
-   "tipo": "deportes",
-   "estado": "warn",
-   "estadoTxt": "Por confirmar",
-   "note": "No aparece en el calendario de Panama Runners al revisarlo."
-  },
-  {
-   "d": "2026-12-26",
-   "name": "Fonseca",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/farandula/de-gloria-trevi-a-rawayana-los-conciertos-imperdibles-en-panama-para-cerrar-2026-FN26095536",
-   "where": "The Buenaventura Golf & Beach Resort, Río Hato, Coclé · Concierto",
-   "tipo": "musica",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true
-  },
-  {
-   "d": "2026-12-31",
-   "name": "La Doce: Fiesta de Fin de Año",
-   "url": "https://www.telemetro.com/nacionales/festival-fin-ano-2026-anuncian-fiesta-la-doce-artistas-nacionales-e-internacionales-n6099970",
-   "where": "Mirador del Pacífico, Cinta Costera · 8:00 p.m. a 4:00 a.m.",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true
-  },
-  {
-   "d": "2027-01-02",
-   "name": "Campeonato Nacional de Béisbol Juvenil 2027",
-   "url": "https://www.laestrella.com.pa/deportes/campeonato-nacional-de-beisbol-juvenil-2027-comenzara-el-2-de-enero-AG25014765",
-   "where": "Todo el país · Fedebeis · inauguración",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmado"
-  },
-  {
-   "d": "2027-01-06",
-   "name": "Feria Internacional de las Flores y del Café",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Boquete, Chiriquí · más de 180 mil visitantes en 2026",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "17",
-   "nuevo": true,
-   "note": "Otra fuente dice del 7 al 18 de enero.",
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-01-06",
-   "name": "Fiesta de Reyes",
-   "url": "https://www.tvn-2.com/nacionales/festival-navideno-city-of-stars-alcaldia-de-panama_1_2264778.html",
-   "where": "Ciudad de Panamá (lugar sin publicar)",
-   "tipo": "fiestas",
-   "estado": "warn",
-   "estadoTxt": "Lugar por confirmar",
-   "end": "7",
-   "nuevo": true
-  },
-  {
-   "d": "2027-01-13",
-   "name": "Feria de San Sebastián de Ocú",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Ocú, Herrera · agropecuaria y folclórica",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "17",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-01-14",
-   "name": "Panama Jazz Festival, 24.ª edición",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/panama-jazz-festival-rendira-homenaje-a-jimmy-maxwell-en-su-24-edicion-LH25005871",
-   "where": "Ciudad de Panamá · varias sedes",
-   "tipo": "musica",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "16",
-   "nuevo": true
-  },
-  {
-   "d": "2027-01-14",
-   "name": "Feria del Guandú de San Francisco de la Montaña",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Veraguas",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "17",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-01-14",
-   "name": "Feria Ecoturística y Cultural de Playa Pixvae",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Veraguas",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "17",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-01-16",
-   "name": "New Balance El Valle Panamá",
-   "url": "https://itra.run/Races/RaceDetails/NEW.BALANCE.EL.VALLE.PANAMA.EL.VALLE.ULTRA.50.KM/2027/120906",
-   "where": "El Valle de Antón · Trail 42K y ultra 50K",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmada"
-  },
-  {
-   "d": "2027-01-16",
-   "name": "Evento en Autódromo Panamá",
-   "url": "https://autodromopanama.com/",
-   "where": "Autódromo Panamá · 1:00 p.m.",
-   "tipo": "motor",
-   "estado": "warn",
-   "estadoTxt": "Sin detalle",
-   "nuevo": true,
-   "note": "El sitio del autódromo muestra la fecha sin decir qué evento es."
-  },
-  {
-   "d": "2027-01-20",
-   "name": "Feria Internacional de La Chorrera",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "La Chorrera, Panamá Oeste",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "31",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-01-22",
-   "name": "Feria de la Sandía de Calobre",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Calobre, Veraguas",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "24",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-01-28",
-   "name": "Panama Crossroads, 5.ª edición",
-   "url": "https://www.diaadia.com.pa/fama/milo-j-llega-al-panama-crossroads-2027-que-prepara-tres-dias-de-musica-gastronomia-y",
-   "where": "Amador, junto al Biomuseo · Milo J, Los Cafres · entrada gratuita",
-   "tipo": "musica",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "30",
-   "nuevo": true
-  },
-  {
-   "d": "2027-01-28",
-   "name": "Feria de la Naranja",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Churuquita Grande, Penonomé, Coclé",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "31",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-01-28",
-   "name": "Feria de Santa Fe de Veraguas",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Santa Fe, Veraguas",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "31",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-01-30",
-   "name": "ProSpec Series, 1.ª fecha",
-   "url": "https://racingcalendar.net/circuit/autodromo-panama",
-   "where": "Autódromo Panamá",
-   "tipo": "motor",
-   "estado": "warn",
-   "estadoTxt": "Por confirmar",
-   "end": "31",
-   "nuevo": true
-  },
-  {
-   "d": "2027-01-30",
-   "name": "Reik",
-   "url": "https://www.diaadia.com.pa/fama/que-no-se-te-pase-estos-son-los-conciertos-que-pondran-cantar-panama-antes-de-acabar-2026",
-   "where": "Arena Roberto Durán · Concierto",
-   "tipo": "musica",
-   "estado": "warn",
-   "estadoTxt": "Fecha en duda",
-   "nuevo": true,
-   "note": "TicketPlus lo pone el 31 de enero."
-  },
-  {
-   "d": "2027-01-31",
-   "name": "Triatlón Trillalta",
-   "url": "https://www.ahotu.com/es/calendario/panama",
-   "where": "La playita del Causeway, Amador · Triatlón",
-   "tipo": "deportes",
-   "estado": "warn",
-   "estadoTxt": "Por confirmar",
-   "nuevo": true
-  },
-  {
-   "d": "2027-01-31",
-   "name": "Lake to Lake",
-   "url": "https://papaya25.info/events/lake-to-lake",
-   "where": "Cuadro de béisbol (lugar exacto sin publicar) · 6:30 a.m.",
-   "tipo": "deportes",
-   "estado": "warn",
-   "estadoTxt": "Lugar por confirmar",
-   "nuevo": true,
-   "fuente": "Calendario de Papaya25; sin página propia del organizador"
-  },
-  {
-   "d": "2027-02-06",
-   "name": "Carnavales 2027",
-   "url": "https://www.tvn-2.com/nacionales/carnavales-2027-alcaldes-decidiran-si-realizan-distritos-afectados-terremoto_1_2270205.html",
-   "where": "Las Tablas, Penonomé, Chitré, Ciudad de Panamá y más · culecos, reinas y desfiles",
-   "tipo": "tradiciones",
-   "estado": "warn",
-   "estadoTxt": "Sin confirmar por sismo",
-   "end": "9",
-   "nuevo": true,
-   "note": "Tras el sismo del 9 de octubre, cada alcaldía decide si los hace. La capital no ha anunciado programa."
-  },
-  {
-   "d": "2027-02-14",
-   "name": "Carrera Caminata Año Nuevo Chino, 14.ª edición",
-   "url": "https://www.panamarunners.com/",
-   "where": "Green City, Panamá Norte",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmada"
-  },
-  {
-   "d": "2027-02-18",
-   "name": "The Panama Championship",
-   "url": "https://www.pgatour.com/korn-ferry-tour/tournaments/2027/the-panama-championship/H2027084/overview",
-   "where": "Club de Golf de Panamá · Golf, Korn Ferry Tour",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "21"
-  },
-  {
-   "d": "2027-02-18",
-   "name": "Feria de Veraguas",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Soná, Veraguas",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "28",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-02-18",
-   "name": "Feria Nacional del Búfalo",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Coclesito, Colón",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "21",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-02-25",
-   "name": "Feria de El Copé",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "La Pintada, Coclé · hasta el 1 de marzo",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-02-25",
-   "name": "Feria de San Martín",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "San Martín, Panamá Este · hasta el 1 de marzo",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-02-28",
-   "name": "IRONMAN 70.3 Panamá",
-   "url": "https://www.instagram.com/ironman703panama/",
-   "where": "Ciudad de Panamá · natación en el Canal",
-   "tipo": "deportes",
-   "estado": "warn",
-   "estadoTxt": "Fecha en duda",
-   "note": "Una fuente lo ubica a fines de marzo."
-  },
-  {
-   "d": "2027-03-04",
-   "name": "Feria de Santa Fe de Darién",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Santa Fe, Darién",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "8",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-03-06",
-   "name": "Silvestre Dangond",
-   "url": "https://www.diaadia.com.pa/fama/que-no-se-te-pase-estos-son-los-conciertos-que-pondran-cantar-panama-antes-de-acabar-2026",
-   "where": "Figali Convention Center · Concierto",
-   "tipo": "musica",
-   "estado": "warn",
-   "estadoTxt": "Por confirmar",
-   "nuevo": true
-  },
-  {
-   "d": "2027-03-11",
-   "name": "Feria Internacional de David",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "David, Chiriquí",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "21",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-03-12",
-   "end": "14",
-   "name": "El Reto del Indio 2027",
-   "url": "https://ultrasignup.com/register.aspx?did=138848",
-   "where": "De Colón a Playa Blanca, Coclé, cruzando El Valle de Antón · Ultra 55K, 105K y 160K",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Inscripción abierta",
-   "nuevo": true,
-   "note": "UltraRaceCalendar también menciona carreras el 20–21 de febrero; confirmar."
-  },
-  {
-   "d": "2027-03-13",
-   "name": "Panama Coast to Coast",
-   "url": "https://ultraracecalendar.com/es/eventos/3369/panama-coast-to-coast/",
-   "where": "Del Caribe al Pacífico · Ultra de aventura",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmada"
-  },
-  {
-   "d": "2027-03-14",
-   "name": "GF Cycling Challenge Panamá",
-   "url": "https://www.instagram.com/granfondocyclingchallenge/",
-   "where": "Ciudad de Panamá · Ciclismo gran fondo",
-   "tipo": "deportes",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "note": "Otra fuente dice 7 de marzo en Boquete."
-  },
-  {
-   "d": "2027-03-18",
-   "name": "Feria de San José de Tolé",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Tolé, Chiriquí",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "21",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-03-19",
-   "name": "Feria del Café y los Cítricos de Chitra",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Chitra, Veraguas",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "21",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-03-23",
-   "name": "Expo Orquídeas de Boquete",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Boquete, Chiriquí",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "end": "28",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  },
-  {
-   "d": "2027-03-31",
-   "name": "Feria Nacional de Natá de los Caballeros",
-   "url": "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550",
-   "where": "Natá, Coclé · hasta el 4 de abril",
-   "tipo": "fiestas",
-   "estado": "ok",
-   "estadoTxt": "Confirmado",
-   "nuevo": true,
-   "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
-  }
- ],
- "opps": [
-  {
-   "p": "alta",
-   "ev": "Desfile de Navidad City of Stars (12 dic)",
-   "who": "Bandas, batuteras, carrozas y familias a lo largo de la ruta",
-   "acceso": "Público en la Cinta Costera; pedir a la Alcaldía un punto fijo en la ruta",
-   "contacto": "Alcaldía de Panamá",
-   "when": "Esta semana"
-  },
-  {
-   "p": "alta",
-   "ev": "Carreras de diciembre (5, 6, 13 y 19 dic)",
-   "who": "Corredores, muchos disfrazados, al cruzar la meta",
-   "acceso": "Ruta pública; la zona de meta requiere permiso del organizador",
-   "contacto": "Panama Runners, Santas Race, Carreras Panamá, runningtime507, club PAFRA",
-   "when": "Esta semana"
-  },
-  {
-   "p": "alta",
-   "ev": "Carnavales 2027 (6–9 feb)",
-   "who": "Reinas, comparsas, tunas y miles de personas en los culecos",
-   "acceso": "Público; confirmar primero si cada pueblo los hace tras el sismo",
-   "contacto": "Juntas de carnaval y alcaldías de Las Tablas, Penonomé, Chitré y Panamá",
-   "when": "Diciembre y enero"
-  },
-  {
-   "p": "alta",
-   "ev": "IRONMAN 70.3 Panamá (28 feb)",
-   "who": "Más de 1,500 atletas en natación, bici y meta",
-   "acceso": "La ruta es pública; la meta suele tener fotógrafo oficial, pedir permiso",
-   "contacto": "Organización de IRONMAN 70.3 Panamá",
-   "when": "Diciembre"
-  },
-  {
-   "p": "media",
-   "ev": "Panama Crossroads (28–30 ene)",
-   "who": "Público joven en un festival gratuito al aire libre",
-   "acceso": "Entrada libre en Amador; coordinar con la organización",
-   "contacto": "Organizadores de Panama Crossroads",
-   "when": "Diciembre"
-  },
-  {
-   "p": "media",
-   "ev": "Ferias de Boquete, La Chorrera y David",
-   "who": "Visitantes, reinas de la feria, desfiles y jinetes",
-   "acceso": "Entrada pagada; acordar con el patronato",
-   "contacto": "Patronato de cada feria",
-   "when": "Diciembre para Boquete; enero para David"
-  },
-  {
-   "p": "media",
-   "ev": "New Balance El Valle (16 ene), Triatlón Trillalta (31 ene) y El Reto del Indio (12–14 mar)",
-   "who": "Corredores de trail, ultras y triatletas",
-   "acceso": "Ruta pública; meta con permiso",
-   "contacto": "Panama Trail Running, organizador del triatlón y El Reto del Indio",
-   "when": "Diciembre"
-  },
-  {
-   "p": "baja",
-   "ev": "Conciertos de estadio (Marc Anthony, Rawayana, Reik)",
-   "who": "Miles de asistentes",
-   "acceso": "Con boleto; las cámaras profesionales suelen estar prohibidas",
-   "contacto": "Productora de cada concierto",
-   "when": "Solo con acuerdo previo"
-  },
-  {
-   "p": "baja",
-   "ev": "Torneos y golf (FIBA Sub-16, Panama Championship)",
-   "who": "Atletas y espectadores",
-   "acceso": "Solo prensa acreditada",
-   "contacto": "Fepaba y PGA Tour",
-   "when": "Probablemente cerrado"
-  }
- ],
- "sources": [
-  [
-   "Telemetro: desfiles navideños 2026",
-   "https://www.telemetro.com/nacionales/desfiles-navidenos-panama-2026-conoce-las-fechas-y-lugares-las-actividades-diciembre-n6099986"
-  ],
-  [
-   "TVN: Festival City of Stars 2026",
-   "https://www.tvn-2.com/nacionales/festival-navideno-city-of-stars-alcaldia-de-panama_1_2264778.html"
-  ],
-  [
-   "La Estrella: calendario de ferias 2027 (MIDA)",
-   "https://www.laestrella.com.pa/vida-y-cultura/ferias-de-panama-2027-mida-anuncia-las-fechas-de-las-actividades-en-el-pais-AF27330550"
-  ],
-  [
-   "La Estrella: conciertos para cerrar 2026",
-   "https://www.laestrella.com.pa/vida-y-cultura/farandula/de-gloria-trevi-a-rawayana-los-conciertos-imperdibles-en-panama-para-cerrar-2026-FN26095536"
-  ],
-  [
-   "Día a Día: conciertos antes de acabar 2026",
-   "https://www.diaadia.com.pa/fama/que-no-se-te-pase-estos-son-los-conciertos-que-pondran-cantar-panama-antes-de-acabar-2026"
-  ],
-  [
-   "Día a Día: Panama Crossroads 2027",
-   "https://www.diaadia.com.pa/fama/milo-j-llega-al-panama-crossroads-2027-que-prepara-tres-dias-de-musica-gastronomia-y"
-  ],
-  [
-   "La Estrella: Panama Jazz Festival 2027",
-   "https://www.laestrella.com.pa/vida-y-cultura/panama-jazz-festival-rendira-homenaje-a-jimmy-maxwell-en-su-24-edicion-LH25005871"
-  ],
-  [
-   "TVN: Carnavales 2027 tras el sismo",
-   "https://www.tvn-2.com/nacionales/carnavales-2027-alcaldes-decidiran-si-realizan-distritos-afectados-terremoto_1_2270205.html"
-  ],
-  [
-   "Metro Libre: Caldo Deportivo 30 nov 2026",
-   "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838"
-  ],
-  [
-   "Panama Runners Association",
-   "https://www.panamarunners.com/"
-  ],
-  [
-   "Carreras Panamá",
-   "https://www.carreraspanama.com/"
-  ],
-  [
-   "Instagram: Santas Race",
-   "https://www.instagram.com/santasrace/"
-  ],
-  [
-   "Instagram: IRONMAN 70.3 Panamá",
-   "https://www.instagram.com/ironman703panama/"
-  ],
-  [
-   "Autódromo Panamá",
-   "https://autodromopanama.com/"
-  ],
-  [
-   "FIBA: Clasificatorio Sub-16 Femenino",
-   "https://about.fiba.basketball/es/news/fiba-u16-womens-americup-2027-centrobasket-qualifiers-participating-teams-full-schedule"
-  ],
-  [
-   "PGA Tour: The Panama Championship 2027",
-   "https://www.pgatour.com/korn-ferry-tour/tournaments/2027/the-panama-championship/H2027084/overview"
-  ],
-  [
-   "Papaya25: calendario de eventos deportivos",
-   "https://papaya25.info/calendario.php"
-  ],
-  [
-   "Christmas Night Run Fest 2026",
-   "https://carrerasnocturnaspty.com/"
-  ],
-  [
-   "Santa's Race 2026",
-   "https://www.santasrace.com/"
-  ],
-  [
-   "UltraSignup: El Reto del Indio 2027",
-   "https://ultrasignup.com/register.aspx?did=138848"
-  ]
- ],
+ },
  "fine": "Fechas tomadas de prensa, calendarios oficiales, redes y boleteras. Confirmar con el organizador antes de enviar fotógrafos."
 };
 
@@ -1045,62 +1797,98 @@ const TIPOS = { todos: "Todos", deportes: "Deportes", tradiciones: "Desfiles y t
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 const parse = iso => { const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d); };
 const fmtLargo = iso => { const f = parse(iso); return `${f.getDate()} de ${MESES[f.getMonth()].toLowerCase()} de ${f.getFullYear()}`; };
-
 const fmtHora = iso => { const [f,h] = iso.split("T"); const [hh,mm] = h.split(":").map(Number); return `${fmtLargo(f)}, ${((hh+11)%12)+1}:${String(mm).padStart(2,"0")} ${hh<12?"a.m.":"p.m."}`; };
-document.getElementById("meta").textContent = `${REPORT.horizonte} · Actualizado el ${fmtHora(REPORT.actualizado)}`;
-document.getElementById("foot").textContent = `Radar de eventos Flashea · actualizado el ${fmtHora(REPORT.actualizado)}`;
-document.getElementById("lead").textContent = REPORT.lead;
-document.getElementById("fine").textContent = REPORT.fine;
+const $ = id => document.getElementById(id);
+const leer = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
-document.getElementById("stats").innerHTML = REPORT.stats.map(s =>
-  `<div class="stat"><b class="num">${esc(s.n)}</b><span>${esc(s.t)}</span></div>`).join("");
+$("meta").textContent = `${REPORT.horizonte} · Actualizado el ${fmtHora(REPORT.actualizado)}`;
+$("foot").textContent = `Radar de eventos Flashea · actualizado el ${fmtHora(REPORT.actualizado)}`;
+$("fine").textContent = REPORT.fine;
 
-document.getElementById("picks").innerHTML = REPORT.picks.map(p =>
-  `<article class="pick"><div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
-   <ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul></article>`).join("");
-
-const order = { alta: 0, media: 1, baja: 2 };
-document.getElementById("opps").innerHTML = [...REPORT.opps].sort((a,b) => order[a.p]-order[b.p]).map(o =>
-  `<tr><td><span class="prio ${o.p}"><i></i>${o.p[0].toUpperCase()+o.p.slice(1)}</span></td><td>${esc(o.ev)}</td><td>${esc(o.who)}</td><td>${esc(o.acceso)}</td><td>${esc(o.contacto)}</td><td>${esc(o.when)}</td></tr>`).join("");
-
-document.getElementById("sources").innerHTML = REPORT.sources.map(([t,u]) =>
-  `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
-
-let filtro = "todos";
-try { filtro = localStorage.getItem("radar-filtro") || "todos"; } catch (e) {}
+const PAISES = REPORT.paises;
+const HASH = { panama: "pa", venezuela: "ve" };
+let pais = HASH[location.hash.slice(1)] || leer("radar-pais", "pa");
+if (!PAISES[pais]) pais = Object.keys(PAISES)[0];
+let filtro = leer("radar-filtro", "todos");
 if (!TIPOS[filtro]) filtro = "todos";
+let zona = "todas";
 
+function renderPaises() {
+  $("paises").innerHTML = Object.entries(PAISES).map(([k,p]) =>
+    `<button type="button" data-p="${k}" aria-pressed="${k===pais}"><b>${esc(p.nombre)}</b><span>${esc(p.alcance)} · ${p.events.length} eventos</span></button>`).join("");
+}
+function renderPais() {
+  const P = PAISES[pais];
+  $("lead").textContent = P.lead;
+  $("stats").innerHTML = P.stats.map(s =>
+    `<div class="stat"><b class="num">${esc(s.n)}</b><span>${esc(s.t)}</span></div>`).join("");
+  $("picks").innerHTML = P.picks.map(p =>
+    `<article class="pick"><div class="when">${esc(p.when)}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
+     <ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul></article>`).join("");
+  const order = { alta: 0, media: 1, baja: 2 };
+  $("opps").innerHTML = [...P.opps].sort((a,b) => order[a.p]-order[b.p]).map(o =>
+    `<tr><td><span class="prio ${o.p}"><i></i>${o.p[0].toUpperCase()+o.p.slice(1)}</span></td><td>${esc(o.ev)}</td><td>${esc(o.who)}</td><td>${esc(o.acceso)}</td><td>${esc(o.contacto)}</td><td>${esc(o.when)}</td></tr>`).join("");
+  $("sources").innerHTML = P.sources.map(([t,u]) =>
+    `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
+  document.querySelectorAll("[data-pais-nombre]").forEach(n => n.textContent = P.nombre);
+  zona = "todas";
+  renderFiltros(); renderAgenda();
+}
 function renderFiltros() {
-  document.getElementById("filters").innerHTML = Object.entries(TIPOS).map(([k,v]) =>
-    `<button type="button" id="f-${k}" data-k="${k}" aria-pressed="${k===filtro}">${v}</button>`).join("");
+  const P = PAISES[pais];
+  let html = Object.entries(TIPOS).map(([k,v]) =>
+    `<button type="button" data-k="${k}" aria-pressed="${k===filtro}">${v}</button>`).join("");
+  $("filters").innerHTML = html;
+  const z = P.zonas ? Object.entries({ todas: "Todos los estados", ...P.zonas }) : [];
+  $("zonas").innerHTML = z.map(([k,v]) =>
+    `<button type="button" data-z="${k}" aria-pressed="${k===zona}">${v}</button>`).join("");
+  $("zonas").hidden = !z.length;
 }
 function renderAgenda() {
-  const lista = REPORT.events.filter(e => filtro === "todos" || e.tipo === filtro).sort((a,b) => a.d.localeCompare(b.d));
+  const P = PAISES[pais];
+  const lista = P.events
+    .filter(e => filtro === "todos" || e.tipo === filtro)
+    .filter(e => zona === "todas" || e.zona === zona)
+    .sort((a,b) => a.d.localeCompare(b.d));
   const grupos = {};
-  REPORT.events.forEach(e => { grupos[e.d.slice(0,7)] = grupos[e.d.slice(0,7)] || []; });
+  P.events.forEach(e => { grupos[e.d.slice(0,7)] = grupos[e.d.slice(0,7)] || []; });
   lista.forEach(e => grupos[e.d.slice(0,7)].push(e));
-  document.getElementById("agenda").innerHTML = Object.keys(grupos).sort().map(k => {
+  $("agenda").innerHTML = Object.keys(grupos).sort().map(k => {
     const [y,m] = k.split("-").map(Number);
     const evs = grupos[k];
     return `<div class="month"><h3>${MESES[m-1]}<small>${y} · ${evs.length} evento${evs.length===1?"":"s"}</small></h3>
       <div class="events">${evs.length ? evs.map(e => {
         const f = parse(e.d);
         const dia = e.end ? `${f.getDate()}–${e.end}` : f.getDate();
+        const zt = P.zonas && e.zona ? `<span class="tag">${esc(P.zonas[e.zona])}</span>` : "";
         return `<article class="ev">
           <div class="date"><b class="num">${dia}</b><span>${e.end ? "días" : DIAS[f.getDay()]}</span></div>
           <div><h4><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a></h4>
             <div class="where">${esc(e.where)}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}${e.fuente ? `<div class="src">${esc(e.fuente)}</div>` : ""}</div>
-          <div class="tags">${e.nuevo ? `<span class="tag st-warn">Nuevo</span>` : ""}<span class="tag">${esc(TIPOS[e.tipo])}</span><span class="tag st-${e.estado}">${esc(e.estadoTxt)}</span></div>
-        </article>`; }).join("") : `<div class="empty">Sin eventos de este tipo.</div>`}</div></div>`;
+          <div class="tags">${e.nuevo ? `<span class="tag st-warn">Nuevo</span>` : ""}${zt}<span class="tag">${esc(TIPOS[e.tipo])}</span><span class="tag st-${e.estado}">${esc(e.estadoTxt)}</span></div>
+        </article>`; }).join("") : `<div class="empty">Sin eventos con este filtro.</div>`}</div></div>`;
   }).join("");
 }
-document.getElementById("filters").addEventListener("click", ev => {
+$("paises").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b || b.dataset.p === pais) return;
+  pais = b.dataset.p; guardar("radar-pais", pais);
+  try { history.replaceState(null, "", "#" + (pais === "ve" ? "venezuela" : "panama")); } catch (e) {}
+  renderPaises(); renderPais();
+});
+$("filters").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
-  filtro = b.dataset.k;
-  try { localStorage.setItem("radar-filtro", filtro); } catch (e) {}
+  filtro = b.dataset.k; guardar("radar-filtro", filtro);
   renderFiltros(); renderAgenda();
 });
-renderFiltros(); renderAgenda();
+$("zonas").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  zona = b.dataset.z;
+  renderFiltros(); renderAgenda();
+});
+renderPaises(); renderPais();
 </script>
 
-</body></html>
+
+</body>
+</html>
