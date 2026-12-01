@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Radar de eventos Flashea</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,8 +43,6 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
-img { max-width: 100%; }
 body { background: var(--night); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
 .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: .01em; }
@@ -169,8 +163,6 @@ footer img { width: 28px; height: 28px; border-radius: 7px; }
 }
 </style>
 
-</head>
-<body>
 <header class="hero">
   <div class="wrap">
     <div class="logo"><img alt="Logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAA3KADAAQAAAABAAAA3AAAAAD/wAARCADcANwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwABAQEBAQECAQECAwICAgMEAwMDAwQGBAQEBAQGBwYGBgYGBgcHBwcHBwcHCAgICAgICQkJCQkLCwsLCwsLCwsL/9sAQwECAgIDAwMFAwMFCwgGCAsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsL/90ABAAO/9oADAMBAAIRAxEAPwD+IMI6kFgRVpEJUECmq0ku0uS2OBzVpBhcV+jJHiNkpIcjaoXgcCp4UyQCOKiiQswq9Gqr8vfvWiVxEwQ44qeOM9hyaWNTkKRVuNOcAdKuMQJI1AwKvLGGG7FESHYCBVoDsK0QrjEQAdKlQZbFSKntzVmOM46fSrSJZX8sZxipkU4C4FWAo280qqCcCqsIh8k5z+lIUHpV4R+poKA8DrT5UBQ2LShB6VdWNs8ipPL9qloDNeE4z+lQGIkcDFajxnOMVGY+OmKQzKaMjhqrPEGJGK1pIsg/zqk8bLkfrU8o0uplSxGNsdqpy5ORWvKhI55qjImDgipaKuZEikNk1XdCxNaMqDjiqzKQciokgMuWIock1XYZUg1flBZCxqj0ODWQFAocc1AwwcVoNGc57elVWVScioaKR//Q/iRjU8E1OBnimoDjFTxKCxBr9HSPDLECYUMRV9EGOnJqCJMrgH8KvxKuAWrSIEkSdz1HetCONhgYqCNOvpWoiDjFaiY5FHKjtUiI26nIn51ajToSK0SIGpHyOatKv8NIEGeBVhIzgcc1aQCLEcbj+VTJGpAOOasxREgL3qytu2MZphcrKoC4xVgQh4tojAJbO/v06VbgtDJgjmuusNClnUHH4VzVsQqa1NadJyOJTT3YcGoZrV48AGv1s/YF/Yssvirrlz8cPjLA8Hw68KF57kMCp1K4t1Mn2dP+mYx++bsPl6nj84fHl6PEXiXUPEflJCb+5muAkahUTzWLbVA4AGcADgDpXz2V8T4bH42vhMO+b2VlJrbmfT5dT0cXlVShQhWqac+y8u55UV/d4PJqsyc4x1rUeMrJtNROATj0r6nlvqeSZLocniqcse4HH510ljpOoaxfppulxebNKcIoIGTj3rHlgaNijdjg/WhxsO5jPGRkHmqxjjMg8wHaDzjrjvWrNH8pIFUSOxqGIzL5Lbz3+y58vPy7uuKz2UAZFas0YydoqlIgwc1my0zJlUk4HSqDqDkLWtMoBGKquvyELWDQzIfOOKqMMHFaEi4wO1V2j56VLQH/0f4mVODmriIOoHJqmgy2K0YgNo9RX6Qjwy3EqjmryoNvSqSDIArRQFuF5raMQLkKDHziryfeFV41BHNWUGWArZLoQ3ctRLlge1W0XLY7VBErDk9Kvwx5+b1rWMUImRAwAqzFCcgA0kcfQAc1pRptwQKrlExIoMEHGTV6KFpG2gU+OPdjArs9D0h5ZQQM1jWnGnG7HTg2xNF0R7hwAv6V+kP7Dv7F3ij9qv4oW3hHTo3g0m0ZJdSu1H+qhz91eMeY/Rew5J4Feafs+/s6+M/jh40sPh/4CtGutQvXC4VSwRO7NjsB+fSv7n/2Of2LPCX7IvwZtvBulwpJqtwqy39zj5nlYDIz7f8A1ugr8B8UvEB5fh5YTBy/fy09F3Pv+GsiVWarV17i/E/M/wD4KC+E/CH7NH7CGs+CvAFsmm2cViuk2kcQwB9oYRMfUkh2JJ5JyTX8YniG3jjJUjpX9df/AAXk8bR6X4E8NfC63bD31297Iv8As26cD85Afwr+R7xOV8xtvTNV4F5bOjlEsRVd5VZyk293rYOOsSp4tQjooxSseYTKCTx9KoyR4PStKRCG5/CqzruOcV/QqhZH585O5mHevTg+1VZFyCW61pOgOdtU5kbtz61Lj3GmZkijkVmOBjNazqck1SeL5Txis5IZSe2me3a4VCUBALY4BPbNZbgAZ710KXN8NPmsoHb7OSryKPukjgE/TNc+4+WsZIaM+dQcnvWe+VGD1rUlHBJrLlBwSetZNFmfNgELUNTSrkg96iII+9x9eKyA/9L+J2MdCOtX4xk4FU4xggVfiHQ1+lJHhlqEfMAa04VxnbVCIAkEdRWpABuHvWsSWy4oGMir0Ma8EjmqiAZxWjCDjcfwroUSSxEmSRir8SlQDiq8KngjvV+MdAa1SAniAyGrSijLkJVaJSVAHSup0vT2nYYGamc1FXYKN2XtI0t5mA619K/C/wCGHiDxp4jsfC/hy0e8v76VYoIYxkszfToPU1zvgPwfd6vew2NlC0s0rqiIi7mZmOAAOpJPGK/tJ/4JP/8ABNvTPgf4etfjZ8WrNJvE14iva28igi1Rhn/vruff2Az+R+IPHFHKcM0nepLSK/X5H1mRZK8TLnkrQW/+R9Qf8Evv+Ce/h/8AZH+G0XirxTbrN4x1eEG5lYcxIwB2j0+np7mv1Cv9LEqMo5zXzp8df2pvCPwM1LRvDE6DUNb1ydYoLJX2ts7uxw2OhwMc89hX0R4s1X+x/CeoauPleC2kkUH+8FOB+dfydjatfHT+sYjWUz9DjB0rKOi6I/hy/wCC1PxYj8d/tW3/AIes5fMt/D9qtqADxvkYuf8Ax0pX4EeI33yMF6Z6V90ftaeM28a/G/xf4mEheO91S4MbZzmONtin8VUV8Fayd0hx1Jr+1OAMrWDyvD0LbRX+Z+WZ/ivbYmpPuzlGQHqOaokY4rXYbQRWa4GSO9foZ87dlCRVXoMVQmJDfWtKYbsEVSkUng9BWcvMaZnui7cdM1TkXgr1q/Ip25PaqT/erNmidzJkQoxA4FZ0wHTv3rWnVvvE/WqMuNhrCSGZMgwu1qzJx82FrWlXJrNlVtxbHFYSZaM51IOaqSDc2W5+taTIDkms1/vVk0M//9P+KaIBjVuMZbAqpD8uSauRnDZFfpcDwzQiUAe9acK4wSOazV9vatKFgcCt0iGXohlwK0ox8oArNi5kFaURwee1axYjQi4Bx2rQjC8E1QiHPPet2wtTOwFXKaSDfY09MsjO+3Fe4eEfDL3Eg2qce1c94Z8OzSsp29cV/SN/wSp/4J+WviY2X7SHxpsx/Y8LiTRLCYf8fcqHi4kUjmJCPkB++RnoOfzPjzjbDZHgp4mvL0XVvsfTZDklXHV40qa9X2Ppj/gk1/wTftvCMNj+0R8c7EC8mRZtI0+deYkbkSyKejsOg/hHueP3S+Ov7SXgn9nX4d3Xj3xVMg8lStrb9DLLj5VA9M4zj6CuW8RePdD8E+H7rxP4iuI7SwsYjJLI52qqoM1/J5+23+2LrX7S/wASnvIJWj0DTnaKwgBIDKCR5hHqeo9M+tfynkGFzLi/NZ5hjL+yTv5ei/U/VMyeEyfCxowWvRfqfo9+xf4m8aftf/t1w/FjxvK9xb6Xvuij8ogJyqgdBwpGPbFfvJ+2Z8Tl+HH7Mfi3xWj7ZLfT52Qk4+dULKPxYAfjX4/f8ESPCgXwZ4i+I9ymGuJvs8bHuEAAx9Dvr1z/AILTfEu58Mfsqr4ctn2ya5fQWowcHbnzW/8AHYiPxr08RTjW4jp5fRXuxko27JHFdxwLr1N7Nn8XnxBuXluZHkbLtkk+pNfO+ofNISefSvffGcM9xK0gHrXjFzpbsxyp59K/tXKeSnSil2PxzFxk5M40/N1qJ41PygcngV0raMRwFb8RxVSfR5DhQK9R4iBx+zbOUnhaB2ilGGU4Iznms2QrtIP3q6+XQ5wM7eO9Um0OYqcrWMsTFlKk1schKRsIrOf71dbPokq8MMf5+tc/c2bx81PtovYrkkuhjXHA+tZkhG3DVqXSMOKyJe9S5X2JKUmN5xVGbGCgq84Oc1UlAySazepojNfcKzpEO84rSkJ6HrVJ/vVlID//1P4poiDhatpy1UI1YNuzV9Tg5r9LhoeGaa9T+FXbf7wqkpBAx1NXoPvDFbJiZpxbQw9avxYzzWahwwxWpbRs7YNXzW3JSNa0hklk4PFet+F9DknkQAdT6Vi+F9Ce6ZQBnJ6AV+q/7Cv7GGs/tI+Oza3zSab4X0fZPrOpgf6qMk7Yo88GaXGEHbljwK+U4l4jw+X4WdetK0Uj2cryypiqsadNXbPoz/gnD+wKPjxrCfE34mwNF4J0iYKyHKnUrhOfIQ/3Bx5rDoPl6nj+puzvbWxtYrW1SO2tbaMRxxoAkccaDAVQMAKoAGOwrxTwtaaB4X0TT/BXguxTTdJ0uJbWytIfuxRr0HqWY8sx5ZiSa/KL/gpt+2+3gHTbr9nf4ZXm3Vbhdmt3cLf8e6Ec2ysP42B/eEfdHHU8fx/joZjxpnMYK/JfRdIx7+rP2ujHC8P4HmlZyt977Hiv/BTP9vEfE7Wm+DHw2vD/AMI9psmLyeNvlvJ0PQEdUQj/AIEfYc/kHpusy38xVjkg/wAq8b1nxHJcynaTjNewfs+6DP8AEL4n+H/BNsC0urajbWuBzxLIA35Lk1/TeX8OYbIso9nRVowi7vvZav5n5Picyq5jjeeo7uT0P7Yv+Cc3gOT4T/speGdHuk2XN7bLeT9jum+fn6bjXyX/AMFa/hT8dfjsvhHwz8LPDOo67YWIuru4ks4TKizMESNSR0IXefxr9PNDWy0LRbXStPKxwWkSwooIAVUGAP0rr7DVI5FESSgt6K2T+VfxtgeJMTgM3qZpGlzSvJ636n7JisphXwscM5WVkfxTap/wT3/bAunYN8Nde4/6dG/xrhr3/gnX+13FN+8+G2ugD0tWIr+7Jtdt9Ks5NQ1GdYLe3UvJI52qqjqSTX5t/Hr/AIK3/DL4a38vhn4U6efEupoShkX/AFQccYH+SfUCv1vI/F/iDHN08LhItLrrb7z47GcH4Ki71Kj/AK+R/K9dfsD/ALTltETceAdaj+tq1c4f2I/2h0b/AEjwRrC47m1av3xtv+CyP7VMySa/D4KWXSo5CjSxwmSJSDggsIxgjuNwNfoj+y9/wVW+DXxpnh8OfEe3Tw3qs3ypK2fs7N75yV/M++K+kxnH/ElCHtJYeDS3s7/kcFPh3AS0Un/XyP4+pf2KPj8qhv8AhDNWx/16vUA/YY/aNuhiPwNrDZ/6dGr/AEU7iwt7mAXVrtaN1DKy4IKnoQfeuL1HTSCyqcV8pX8Zs1hqqMfxO6lwngpfaf4H+evcfsC/tNSDEPgHWmJ9LVq+XPiz8AfiN8KtQXS/iHoV9oc8ilkS8gaLeB1KlgAQO+Olf6ROpaa2cknIr8zf+Cl3wt8G+O/2UPFc3i+CNpNMtXvLS4cDfFPGpZSrHkHIwcdQSK24f8cMwrZjSwuKoR5JtK6burlY7gjCrDzqUZu6Tetuh/ABrdjJayFSuB+tcZIvUt0r2DxkqLPuxjNeYRRWVwZhdz+SFQsp253MOg/Gv60wlTngpM/Jq8FGTsYEh+YgdKpTMBkVbY5bNZ0+d3863MU2VJSrE1TY5OauN92qbDBxWTWpR//V/iliBIwauKMnFUo3GBiraH5snpX6ZFnhmhHnitOD7wxWVEwIBHatKMkYK1oJo04xucCu90HSZLiQHGc1xdhF50wA9OTX2J8AvhZ4k+KXjLS/Afg+2N5qerTpbW8Q4y7nuTwAOpJ4AGa8vNsfHDUJVajslu+x24PDOpNQirtn0J+yB+zL4u/aD+Jll8PPCqLEZB593eTD9xZ2kfMk8p6BVHQdWYhRya/qy8DeG/AXwe8D2Hwm+FUBt9D0rJEjDE95cMMSXM+Orydh0RcKOBXzl8FfhF4Q/Zi+Ho+Ffgd0u7q4KS65qyDDX90g4VCeRbxEkRr/ABHLnk17LNrPinSfBWp+LPAujS+ItdtDHDY6fCA2ZZc4lkBI/dx4yfU4FfyXxbxDWzzFezUrUk9LvfzZ+45BktPLMP7eqrz/AC9DxL9r/wDbJj/Zu8Jt4Y8KSq/jnWICIB1GmW0gI85x/wA9m/5ZL2HzHtX8xvjrW9S1m7nvbuVpZpnaSR3YszuxyWJOSSScknqa/Tb4k/sf/tn+O/EF54u8QeCtav8AUNSlae4maMMzu3U53fp0Arx+X/gnl+2PqH+r+G+tNnv5I/8Aiq/T+B55Pk9BRjWjzPd3Wr/4B8LxFPG46q5zg1HorM/MJo7hpsDvXpfgbxH4l8F65beJPC17Np+oWb+ZBcwMUkjfGMqw6Hmvuhv+CYn7bcjb7X4Y64w9oV/+Krbs/wDgmn+2rbRlbj4Za4h94B/8VX6HiOL8qnScJV4Nf4kfLwyvFRlzKD+5nL+Gf2q/2hb+NYbzxprEgPXdduT/ADr9ov8AglzZfFj4q+P9Q+Ifi7XdQu9G0JBEEmnd0luJecYJIO1R6fxCvyx0b/gn9+1zpE6/bPh9rEYJ7wj/AOKr+nP9hH4N6l8D/wBmnRfDniWxaw1m7knvb+GRcSo8rkIre4RV61+E+Jeb5dHL508v5OeTS0tp32P0DhfC4r6ypV3LlS63PmL/AIKM/G/xZqN9pn7Mnwzm26prxH2hkfYUiJxy3G3dg8/wqpPcYxfgt8Gv2dv2cdFtIptX0XUtdKB7vULmeIgSMBuWMMcKo6D16nmvnnU9G0L4r/t9fESL4kWC6naaSfIht52YLmLy41J2kHgbj1xk1yP/AAUFn/Z7+DXw+0r4ffCjwpptl4i8QxfaLy6WENJBbKeiEglS7DG7rgHmvmMuymPLhsooOS5knK2zbV7t9ke5XxrgqmOqWetlfyPqTwZ8Sfhb8Ev2h7XVPCOsaVqXhLxxOIr7ToZ450t9QPfYDwk4HUDCyKP71WP+ClHwE+CAs/DviP4R2X2Lxlr92v2WHT9qJOhG4s/IxgAkN1BHXFfzOz6ncQ3AkhcxNnIZeMEd81/TD/wTE0Xxl+1b400v41/GGJX07wlpv9k2AfLLdXI4mnIbuw2g44yGxXvcQcPPJpUsf7ZtRVpdObsrdTycDmkca5UXG3byXU+ov+CUH7UmtfEfwre/An4hzM+raEpNs0p+cxoSGQ5546gdsMOmBX646jZjadvWv5q/gEB8Mf8AgrTd+FfDhxaXN+8ToD8uJNu79Xb86/p71GCGGF5Z2CoilmZjgADkkn2r854lwcKeJcqasppSt6npUKzdm3rqvuPENe/s/S7OfUtTlSC3t0aSSSQ7VRVGSST0Ar+RL/gq3/wUUtvjFcXXwV+FE7ReHbSQpdTqSDdOuQf+Ajp9OPWvrj/grd/wUnt9WW9/Z/8AgjfEWMTGPUL6FsGVhn5FOeg7fmewr+Tfxp4oaaZgp4Oefev1Hwu8Nl7aOaY6F5fZT6eZ4HEfEXJTeFoS33f6HnHi68SWZj1xXlU7bjj9K6HVLxrliGOc1zL5UndX9S4enyRSPy2tPmZVk+XJHas+Vt2TWkXZHEqHBUgg+4qhdyvNK0spyznJ+prZmSZScgLzVInPNTzE9B0qmzEHFZN6ln//1v4nYmA98VejcFRWfHgE561ciOMGv0uJ4ZpwsoUZrThcZ5/CsRCc4NakbrxzWoHR6VcKs2DX6e/8E9/iz4a+Ff7QGgeJvFMot7ENJbTTnpCLmNo9/sF3cn0r8r7aXy3zjrXpvh7X3sXDhuteDn+Vxx+EqYaeikmj0ctxrw1aFWO6dz+3L+y72WFbiwja5glG6KWEGSN1PIKsuQRjvRFp+uRP8tnP/wB+2/wr+TjwV+0d8Q/C2njSvDniDUdPg6+Vb3UkSA/RWA/Su9X9q/4ygZPi/Wfp9vm/+Lr8BqeFOMhJqFZW6aP/ADP1WHiBScfepP70f1X29vr7IFa0uOfVG/wrsNOi1mHDG2m/FGH9K/kwT9rD4wOnz+LNYOf+n2Y/+z1C37UHxYlPzeKtXI9Dezf/ABdSvCnGS3qr/wABZMuPKP8Az6f3n9jmkahqUJH7qRT9CK9K0rxKEYCVsEepxX8TsX7SnxPPJ8T6rz63cv8A8XmtKz+PvxFuJA3/AAkOok+91If/AGasqvg/ibXddL/t3/gkLjyjf+F+J/cvZeJrRVBlnRckAZcA/wA67+11JJo9pPBHX61/IH+ytrHjX4xfF3w74GvtWvZ0vbyPzA9w5Hlp87Z5PGFOa/q0t9Xi0+y3zNiKFMlieioOp/AV+U8W8MLKsTGgp88nrsfVZPmix9OVTkskflN+0fp9p8Bf25JPiZqz+RoXjazWZ5jwqSBFSYZ9VkjDH/ZcGvPta+DE37QHwz1vxF4viji1/wAXPHe6XNKMNZw2+RZQZPKrKmfM6f6wE/dr9Kfjp8K/AP7W/wAJW0JbtJGVmm07UIcObecDGR6qw4df4h05ANflbd/FX4s/sw2y/DT9oHRJb62th5dnqdsfldF4Xa5+VxgdGKuO4r6bKcfPEU6bw+leNk09G0trX/E8zEYeFNyp19aUrtPs33sfIPwo/wCCcf7Q3x80SXxH8Nrewube1ne2uY5LoRTW8sbFWWRCpIORX646Non7aH7P/wANYPD/AIei8PeAPDWgWiRNI08l3Mdi8yE7YwzM2WPYkk18j/Dr9uTwR8EfitN8SfAst3c2HiC3aPWrAR+WxmjA2TL8xQs44fn7yhueaZ4l8ZftS/8ABSDxdB4N8BadcWPhl5AWJDeWF7l26McdgccckCvZzermeMqxqY9xjh463la/mrX3POwVLC4eMvq7bm9NH+b6WPfP+CVXgbxL8bf2vtV+PfiGU38Ols8r3ZTyxLIfunbzgnCcZ4zXrH/BX3/gpzbeCbG9/Z1+DF6PtsimPVLyJuR6xqR2Hf8AvH2HPE/tFftKfD7/AIJkfs6H9l/4L3KXnjnUoG/tK9jbd5LMPm+YYPGSCeOTgY/h/k1+KfxH1TxHqlzq+qXL3FzdO0ksjtlmYnqf88V7vC/CbzrHf2liIWpLSC7pdTx83zOOFp+yi/f6+V9TL8fePJtQllleRpJJGLMzHJJPUk+pr5g1nUnmc7z+P1q3q2ryTucmuOncuSTX9IZfgIUaajFWsfnGIxEpu7ZVlOSWFZ8x5Oe9W5Xwpx1qjI27HrXoPY5N2V5GAXms6VsvV+XaVOeorMckZJ61BXKV5e9U2Uk5qy5Y5PaqzMQcVjLcZ//X/iXB7rV2JlIANUE+7VhPu1+lR7HhmmpGc1diYHArKiBwDWjAcEGtQNSNl4BrQgnIOF7VlIRnNW4WO7jvVNX0A6O21GVG6nJrWj1i49a5NGw2emKupJxwaaowfQPaSudUmrz4DZq5FrFzjOa5OM9CavQyj7pP0q1SgKVSXRnVw61Ln5ic133h2/uJJAc/SvIARwa9W8GxtJMgrkxyhCm3Y2w0pN6n79/8EcvCUms/GfWvHN0uYfD2iybWxkCe8YRJ+IXeRX7k/Hzxc/g74HeKfE6tsNnp8zA5xyw2gfiTivzu/wCCU/g9fBP7Mmr+OpI9s/inXBApI58jTYhz9DJMfxFe5f8ABQjxpHoP7JN3bhts2v6tbafHg4JSFTPJ+HyqPxr+O+I5f2jxVyrWPMl8kft+VL6pkntHu0395+X/AOzV+2746+Auurau51HRZSDLZyHhc9Snp9PyxX7m/CP9rj9mX9pj7P4R1NozdXuEFlepyXPYHv7dq/k8sNO1PUtWi07SoJLm4uXWOKKNS0ju54UAdSa/qA/4J8/sQWfwX0q0+J3xNgWXxNcIHig+8toGGQP971Pr+Fb+JWByfB4f61JuNd/Dyuzf3HJwzi8bWk6Uvepre59vaT+wt+yn/ag1Y+D7ITZySEAGfwArzL9un9sz4X/sI/Bx/B/w2t7a28S6nCUs7a3AUwjGPMf+Lj1PT64ru/2vP2vPBf7IXwjufG+vSLLqk6tFplkrDzJ5sccdlXqzdAPyr+G79oj9ozxr8aPHWofEPx7eG61C/cswySiL2RAeijt+Z5ryvDHg/HZ7Uji8wbdCOybfvP8AyHxLm9HBJ06f8T8jiPjJ8X/EnjvxNeeKfFF215f3sjSSyu2SSe3sB2FfJWu601y7EE1a8R649zMxJ+9zXCyys7FmNf2PlmW08PTjCMbWR+P4rEyqScpPVkU0pYlmPNU3cknmnStlsDpVdmABBr19tEcW5UmkGTtNVHJxmpX2/jVV3/Ks2ykivK7c1Rlf1PWrMjnccVQkXuetQxkUjnBwark55NWEmMEgkTBKnOCMj8aqTSvJK0hwCxzwOOaykB//0P4lwOw7U+MnO2oUYEdetSDGea/SU7HhmnFjYBVhGIIFZ0alSCKuKTgEVpB6Aayuu0Yq1EwBHPSspH4FXozjk960TBmkr85zVhZCOVqgki9Kso67aszNOGUkDcasqedymspH6c8VaVxjrVpgbtmWkcKxr3nwVbBZFkPIU5P4V4LpQzIBX2d8AvAl58RvHGh+A9NXdNrV/bWKAdczyBP6185xHi1Rw05vZJv7j08toupVUe7P6wvgFpH/AAr39mv4b+B8eXNDocd/coeCJ9RZrg5HrsdB+FfFv/BS7xXe3r+A/htAxdbOzudTmjXJzLeyBI+PXZFx7Gvt/wATa7Zjxff2umnFlayfZLf2htsRRjj/AGUFYNz8K/DWpfG27+Ofix4tQurNLe00G2BEkcEdtGqfaJB0L7t3lp2+8ecV/IeCzCFDHTx9VXkuZpeb2P3jG5fOpg6eDp6bXf5lD9hb9jfQfhDpdr8U/iharP4uvUWS1tZRkabCw43D/nu46/3F46k1+hPxp/aN+H/7PHwzvfih8RZxFa2oKxQKR5t1OQdkUY7sxH0A5PAr5uvfix4d+Hvhy/8AGnjq9FppWnRma4nc8nPRR6ux4A5JNfzJ/t0ftn+J/wBpnxw2p3jNZaFp5aPS7AElYYz1ducNK/Vm7DgcU8l4TxfFea/Wsbd04u77eiODNc0o5PhFRofG/wCrnH/tf/theP8A9p34i3nxC8cTbA26Ozs0YmG1twflRB692bqx/Cvzi1/XXuHpdf8AELTSn5s9a86uboyMd3Wv69yXJ6OCoQo0opRjorH4pjsZOtUc5yu2STz+axZulZjyPnGeKaXOeKjd1AyTzX0OiVjzhHf86pyu3NI0pByTk1CzljWbYxhPc1UmYDhasOwAIrPlbLEdqlspMiJ7tVWV15qRmI4aqkpByazkxkDNlunFQv8AeqV9yAEjGemaqO7bqyA//9H+ItGIIFWgTtzVBCcZq5G2UA6mv0g8Rl5JOQCatI2cDtWap5yauRuMDFVF6iLyE5wavpIdozWaD3FSo75AzWsQNNW/iqwjttFZyucYzVgSfLgmqTFZGlG5wM1YVzjislJWAGOR6VcilLY7e1DkLlO50BPMmXPqK/Zv/gln4Tj1X9pLSvE0yb7fwtaXmtSZ7NbRERf+RWTFfjv4Tt/NnUIMkV/Q5/wSj8JtbeDPH3jl0IM62ejRH/fYzygfgiZr8q8Tc0WGyqrLurfez7Tg/Be3x9OMumv3H6CtcypcbnyxPJJPeu00jWrO1tLjVdWuI7OxsozPd3Eh2pFEvUk9PYDuelYN3pbMjyyFYo41Z5JJDtREXksx7ADk1+Jn7YP7X/8AwnFzJ8O/h/cNF4YtGzJIvytfTL/G3+wp+4v41/P/AA5ktbOaypUlaK3fZf5n6/nmb0cvouc/ieyMr9t/9ry8+M/iP+wvD0j23hXTHb7Hb5wZ26GaXB5c/wAI/hHHWvyo8R+J5Lx23N0qfxb4plvJDk9/WvJLi6aV85zX9WcOcP0cvw8KNKNkkfgma5lUxNaVWo7tk1zcmY7j1qiWGcnrUDS4bA/Oo2c5619WlY8azepMzc7qqSvls55oeVvu/rUDEHlqbYie7mtnnJtUKJgcMcnOOfTvVJm53U1mUHAqvJJjgGobuWhZZOvNVXJxmguM81BJJ1ANRJ2CxFI5yc1WZs5HapHbOR3qs5PRSKybuMLm8muMea5faoVc84A6CqZOeaVhg4phYDikB//S/iEQjGKnRiCBVQHHNSo/51+ipnhmgrZ471PE2GA7VUUjIIqYHuKsbZoCT3qVXGOtZoc55qwjZwO1aKQjQR+nPFSiRd2Saoq/zbc1Ju+bFWmBpI65GDV62JaQAVioxBArRtJCr5zUyfQa3Pc/A6AyLuOMkZNf1i/8E+fAS+C/2RdMvL5RC2tXN1q0jt8vycRoST2CJnJ9a/ko8IXMpuYba3+eSV1jVR1LMcDH51+5v7aH7Z9j4K+Fmi/snfBu8wmiadb2OsX8L8tJGgDwoR6HO/rzx16fh3iVlOLzerh8sw+ilLmk+0V/nfQ/ReEsdRwMauNq7pWS7tl79uP9tWx8RwXPwh+Fd1jR4mK6heRnBu5FONikc+UP/HjX4d+LPE0s0jYbvUOveLZpEK7zj615LqF+9zIea+84T4Xw+V4eFGjHRL5t+Z8znWcVMbVlVqP08iS6v3nb5jxWc7jJKmq5bjBqNiuOK+4Wmx865N7k5du5qYQ3Jt/te0+Vu27u2fSqAfHU8UPcOYzCrnZnOM8Z+lVzA0+g+R/eoGk+XrTCw2c1Vdx0zxUjQ95DnINQu2V3E01nAXjmoWk3Ljp7UroYpcetV5HAPFLUDsCc1lJ3YDS4J5qrIUJJFSOTklarkY4qbgNJwM1Bknk09yc4plQx6s//0/4f6cpwc1XQ7uO1TAY4r9DTueLIspIM4zU6ynO0fnVFTg5qZWUnBrRElvc2cVOHYdDVZCBgjpUu9abAsgkjJqVGIIFVA5xxUiyf/rrRbAX1kIqeK4Ktg1meaT8v605WIo5bgjv9I1q5064jvLSQxyxMHRlOCrLyCPoa07nxFcSriaQuTyxYkkk8nJ75NecpM2AacZmJrneEi5czWp0e2aVrm5d3zSd6p543His4uPWneaSc5zXTCCirIwbvuXTNgYxkVEZcnIOKrmT1qPcCcVZPKWmkOOtRb2qFmA+XrUMkm1Tj8qBlonuaid06Z5qv5xKYxiq7OSetS2BO7gEjNR71qGg1EtEA5n5xmomIxtpGYAZPBFQPJ/8ArqAsDPjjFVndt1DOc9aYTnmswAnPNJSFgOKjLnPFBcT/1P4dY/lGRUoc55qJPu06v0GLszyH2LLqohWVJAWY42dxQDjmoEPzVNWvMzNosRydM8+1TBwTjFU0+9U4OOaaY1sWQT93rUo6elV0Jxmn72qkyTXit7JtOku2uAs6MAsO05YHqc+1UN7VGvI3HrTq0UuwEm/5feno5wBmoKKpPQC2HIPPNPEvPAqun3aH+7QmBKX+fcRR5jZyOKroTnFSMcDNMBxkOeTULuSetGMruPWmVLYC5OMU0nAzS01/u0m+oDSzdR0oL7V560zJximucgmolK43oQtIxGWqFmzx2ocnOKZWbYcwUwsQMHrTmOBmmYBXcakaRGT3NRFznih2OSKbkelQ2NI//9k="></div>
@@ -220,12 +212,12 @@ footer img { width: 28px; height: 28px; border-radius: 7px; }
 /* ===== DATOS DEL INFORME: lo único que cambia cada semana ===== */
 const REPORT = {
  "semana": "2026-11-30",
- "actualizado": "2026-11-30T19:00",
+ "actualizado": "2026-12-01T07:10",
  "horizonte": "Diciembre 2026 – marzo 2027",
- "lead": "De aquí a fin de marzo hay 52 eventos públicos en Panamá donde Flashea podría llevar fotógrafos. Los de más potencial son el Desfile de Navidad (12 dic) y los Carnavales (6–9 feb), aunque estos siguen sin confirmar por el sismo.",
+ "lead": "De aquí a fin de marzo hay 56 eventos públicos en Panamá donde Flashea podría llevar fotógrafos. Los de más potencial son el Desfile de Navidad (12 dic) y los Carnavales (6–9 feb), aunque estos siguen sin confirmar por el sismo.",
  "stats": [
   {
-   "n": "52",
+   "n": "56",
    "t": "eventos con fecha (dic–mar)"
   },
   {
@@ -234,10 +226,10 @@ const REPORT = {
   },
   {
    "n": "13 dic",
-   "t": "el día más cargado: 4 eventos"
+   "t": "el día más cargado: 5 eventos"
   },
   {
-   "n": "43",
+   "n": "47",
    "t": "nuevos esta semana"
   }
  ],
@@ -267,12 +259,13 @@ const REPORT = {
   {
    "d": "2026-12-05",
    "name": "Christmas Night Run",
-   "url": "https://carreraspanama.com/eventos/christmas-night-run",
-   "where": "Canal House, Amador · 5K",
+   "url": "https://carrerasnocturnaspty.com/",
+   "where": "Calzada de Amador · 5K recreativo, 6:30 p.m.",
    "tipo": "deportes",
-   "estado": "warn",
-   "estadoTxt": "Año sin confirmar",
-   "nuevo": true
+   "estado": "ok",
+   "estadoTxt": "Confirmada",
+   "nuevo": true,
+   "note": "Carreras Panamá lo ubica en los estacionamientos de Canal House, Amador."
   },
   {
    "d": "2026-12-05",
@@ -297,6 +290,17 @@ const REPORT = {
    "fuente": "Inscripción en runningtime507.com; anunciada en Caldo Deportivo, Metro Libre (30 nov 2026)"
   },
   {
+   "d": "2026-12-05",
+   "name": "TABOGAZO 2026, 9.ª edición",
+   "url": "https://papaya25.info/events/tabogazo-2026",
+   "where": "WAA Panamá Blue Hub, Veracruz · 6:30 a.m.",
+   "tipo": "deportes",
+   "estado": "ok",
+   "estadoTxt": "Confirmado",
+   "nuevo": true,
+   "fuente": "Calendario de Papaya25; sin página propia del organizador"
+  },
+  {
    "d": "2026-12-06",
    "name": "Media Maratón de Las Tablas",
    "url": "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-30-de-noviembre-de-2026-LG27658838",
@@ -316,6 +320,17 @@ const REPORT = {
    "estado": "ok",
    "estadoTxt": "Confirmado",
    "nuevo": true
+  },
+  {
+   "d": "2026-12-06",
+   "name": "Campeonato PAFRA de diciembre",
+   "url": "https://www.instagram.com/clubatletpaframarcapasos/",
+   "where": "Clayton · 2K, 3K, 5K, 8K y 10K, 7:00 a.m.",
+   "tipo": "deportes",
+   "estado": "ok",
+   "estadoTxt": "Confirmado",
+   "nuevo": true,
+   "fuente": "Listado en el calendario de Papaya25; inscripción por Instagram del club"
   },
   {
    "d": "2026-12-07",
@@ -361,12 +376,13 @@ const REPORT = {
   {
    "d": "2026-12-13",
    "name": "Santas Race, 15.ª edición",
-   "url": "https://www.instagram.com/santasrace/",
-   "where": "Ciudad de Panamá · 5K carrera y caminata",
+   "url": "https://www.santasrace.com/",
+   "where": "Ciudad del Saber · 5K carrera y caminata, 7:00 a.m.",
    "tipo": "deportes",
-   "estado": "bad",
-   "estadoTxt": "Agotada",
-   "nuevo": true
+   "estado": "warn",
+   "estadoTxt": "Agotada según Papaya25",
+   "nuevo": true,
+   "note": "El sitio oficial aún vende números ($10) sin decir que esté agotada; confirmar."
   },
   {
    "d": "2026-12-13",
@@ -399,6 +415,17 @@ const REPORT = {
    "estadoTxt": "Confirmado",
    "nuevo": true,
    "fuente": "Nota breve en Caldo Deportivo, Metro Libre (30 nov 2026); sin página propia del evento"
+  },
+  {
+   "d": "2026-12-13",
+   "name": "Carrera Subteniente Rolando Martínez",
+   "url": "https://papaya25.info/events/carrera-subteniente-rolando-martinez",
+   "where": "Plaza V Centenario · 6:30 a.m.",
+   "tipo": "deportes",
+   "estado": "ok",
+   "estadoTxt": "Confirmada",
+   "nuevo": true,
+   "fuente": "Calendario de Papaya25; sin página propia del organizador"
   },
   {
    "d": "2026-12-19",
@@ -642,6 +669,17 @@ const REPORT = {
    "nuevo": true
   },
   {
+   "d": "2027-01-31",
+   "name": "Lake to Lake",
+   "url": "https://papaya25.info/events/lake-to-lake",
+   "where": "Cuadro de béisbol (lugar exacto sin publicar) · 6:30 a.m.",
+   "tipo": "deportes",
+   "estado": "warn",
+   "estadoTxt": "Lugar por confirmar",
+   "nuevo": true,
+   "fuente": "Calendario de Papaya25; sin página propia del organizador"
+  },
+  {
    "d": "2027-02-06",
    "name": "Carnavales 2027",
    "url": "https://www.tvn-2.com/nacionales/carnavales-2027-alcaldes-decidiran-si-realizan-distritos-afectados-terremoto_1_2270205.html",
@@ -840,10 +878,10 @@ const REPORT = {
   },
   {
    "p": "alta",
-   "ev": "Carreras navideñas (5, 6, 13 y 19 dic)",
+   "ev": "Carreras de diciembre (5, 6, 13 y 19 dic)",
    "who": "Corredores, muchos disfrazados, al cruzar la meta",
    "acceso": "Ruta pública; la zona de meta requiere permiso del organizador",
-   "contacto": "Panama Runners, Santas Race, Carreras Panamá, runningtime507",
+   "contacto": "Panama Runners, Santas Race, Carreras Panamá, runningtime507, club PAFRA",
    "when": "Esta semana"
   },
   {
@@ -967,6 +1005,18 @@ const REPORT = {
   [
    "PGA Tour: The Panama Championship 2027",
    "https://www.pgatour.com/korn-ferry-tour/tournaments/2027/the-panama-championship/H2027084/overview"
+  ],
+  [
+   "Papaya25: calendario de eventos deportivos",
+   "https://papaya25.info/calendario.php"
+  ],
+  [
+   "Christmas Night Run Fest 2026",
+   "https://carrerasnocturnaspty.com/"
+  ],
+  [
+   "Santa's Race 2026",
+   "https://www.santasrace.com/"
   ]
  ],
  "fine": "Fechas tomadas de prensa, calendarios oficiales, redes y boleteras. Confirmar con el organizador antes de enviar fotógrafos."
@@ -1037,5 +1087,4 @@ document.getElementById("filters").addEventListener("click", ev => {
 renderFiltros(); renderAgenda();
 </script>
 
-</body>
-</html>
+</body></html>
