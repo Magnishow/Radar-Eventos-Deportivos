@@ -226,16 +226,16 @@ footer img { width: 28px; height: 28px; border-radius: 7px; }
 /* ===== DATOS DEL INFORME: lo único que cambia cada semana ===== */
 const REPORT = {
  "semana": "2026-11-30",
- "actualizado": "2026-12-02T10:11",
+ "actualizado": "2026-12-02T13:12",
  "horizonte": "Diciembre 2026 – marzo 2027",
  "paises": {
   "pa": {
    "nombre": "Panamá",
    "alcance": "Todo el país",
-   "lead": "De aquí a fin de marzo hay 75 eventos públicos en Panamá donde Flashea podría llevar fotógrafos. Los de más potencial son el Desfile de Navidad (12 dic) y los Carnavales (6–9 feb), que siguen sin confirmar por el sismo; el Desfile de las Mil Polleras (16 ene) ya tiene fecha y el IRONMAN 70.3 (28 feb) agotó sus 1.600 cupos.",
+   "lead": "De aquí a fin de marzo hay 84 eventos públicos en Panamá donde Flashea podría llevar fotógrafos. Los de más potencial son el Desfile de Navidad (12 dic) y los Carnavales (6–9 feb), que siguen sin confirmar por el sismo; el Desfile de las Mil Polleras (16 ene) ya tiene fecha y el IRONMAN 70.3 (28 feb) agotó sus 1.600 cupos.",
    "stats": [
     {
-     "n": "75",
+     "n": "84",
      "t": "eventos con fecha (dic–mar)"
     },
     {
@@ -244,10 +244,10 @@ const REPORT = {
     },
     {
      "n": "5 dic",
-     "t": "el día más cargado: 7 eventos"
+     "t": "el día más cargado: 8 eventos"
     },
     {
-     "n": "66",
+     "n": "75",
      "t": "nuevos esta semana"
     }
    ],
@@ -350,7 +350,8 @@ const REPORT = {
      "estado": "ok",
      "estadoTxt": "Confirmado",
      "nuevo": true,
-     "fuente": "Nota breve en Caldo Deportivo, Metro Libre (1 dic 2026)"
+     "fuente": "Nota breve en Caldo Deportivo, Metro Libre (1 dic 2026)",
+     "note": "Más de 18.200 boletos emitidos."
     },
     {
      "d": "2026-12-05",
@@ -373,6 +374,17 @@ const REPORT = {
      "estadoTxt": "Confirmado",
      "nuevo": true,
      "fuente": "Programa navideño del Ministerio de Cultura (Panamá América, 30 nov 2026)"
+    },
+    {
+     "nuevo": true,
+     "d": "2026-12-05",
+     "name": "Samy y Sandra Sandoval, Rebeldía Tour",
+     "url": "https://ventas.ticketpluspty.com/",
+     "where": "Estacionamiento de Boulevard Santiago, Veraguas · hora sin publicar",
+     "tipo": "musica",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "fuente": "Listado en TicketPlus; la gira se identifica por una nota de Panamá América"
     },
     {
      "d": "2026-12-06",
@@ -470,7 +482,7 @@ const REPORT = {
      "estado": "ok",
      "estadoTxt": "Confirmado",
      "nuevo": true,
-     "note": "Cierre vial desde las 10:00 p.m. del 11 dic hasta las 5:00 a.m. del 13 dic."
+     "note": "Cierre vial desde las 10:00 p.m. del 11 dic hasta las 5:00 a.m. del 13 dic. Telemetro y la Alcaldía dan las 3:00 p.m.; una nota de Panamá América dice 6:00 p.m."
     },
     {
      "d": "2026-12-12",
@@ -506,6 +518,16 @@ const REPORT = {
      "estadoTxt": "Confirmado",
      "nuevo": true,
      "fuente": "Resumen deportivo de Metro Libre (1 dic 2026)"
+    },
+    {
+     "nuevo": true,
+     "d": "2026-12-12",
+     "name": "Desfile navideño de Penonomé",
+     "url": "https://www.telemetro.com/desfiles-navidenos/desfiles-navidenos-panama-conoce-las-fechas-y-horarios-las-proximas-actividades-n6100140",
+     "where": "Bulevar de Penonomé, Coclé · 4:00 p.m.",
+     "tipo": "tradiciones",
+     "estado": "ok",
+     "estadoTxt": "Confirmado"
     },
     {
      "d": "2026-12-13",
@@ -584,6 +606,16 @@ const REPORT = {
      "note": "Solo lo cita Telemetro (30 nov); otras fuentes ubican su show en Panamá el 15 oct 2026."
     },
     {
+     "nuevo": true,
+     "d": "2026-12-18",
+     "name": "Concierto Navideño en el Este (Alcaldía)",
+     "url": "https://www.telemetro.com/nacionales/alcaldia-panama-anuncia-calendario-actividades-encendido-del-arbol-y-desfile-navidad-n6099626",
+     "where": "Parque Segunda Rotonda, La Siesta de Tocumen · 5:30 p.m., gratis",
+     "tipo": "musica",
+     "estado": "ok",
+     "estadoTxt": "Confirmado"
+    },
+    {
      "d": "2026-12-19",
      "name": "Desfile navideño de San Miguelito",
      "url": "https://www.telemetro.com/nacionales/desfiles-navidenos-panama-2026-conoce-las-fechas-y-lugares-las-actividades-diciembre-n6099986",
@@ -617,11 +649,21 @@ const REPORT = {
      "d": "2026-12-19",
      "name": "Conciertos navideños gratis de la Alcaldía",
      "url": "https://www.telemetro.com/entretenimiento/conciertos-panama-estos-son-los-eventos-que-podras-disfrutar-diciembre-n6099971",
-     "where": "Parque Norte, 5:00 p.m.; también La Siesta de Tocumen (fecha sin publicar)",
+     "where": "Parque Norte · 5:00 p.m.",
      "tipo": "musica",
      "estado": "warn",
      "estadoTxt": "Por confirmar",
      "nuevo": true
+    },
+    {
+     "nuevo": true,
+     "d": "2026-12-19",
+     "name": "Desfile navideño de David",
+     "url": "https://www.telemetro.com/desfiles-navidenos/desfiles-navidenos-panama-conoce-las-fechas-y-horarios-las-proximas-actividades-n6100140",
+     "where": "David, Chiriquí · ruta y hora sin publicar",
+     "tipo": "tradiciones",
+     "estado": "warn",
+     "estadoTxt": "Ruta por confirmar"
     },
     {
      "d": "2026-12-21",
@@ -635,6 +677,16 @@ const REPORT = {
      "fuente": "Programa navideño del Ministerio de Cultura (Panamá América, 30 nov 2026); hora sin publicar"
     },
     {
+     "nuevo": true,
+     "d": "2026-12-25",
+     "name": "Desfile navideño de Boquete",
+     "url": "https://www.telemetro.com/desfiles-navidenos/desfiles-navidenos-panama-conoce-las-fechas-y-horarios-las-proximas-actividades-n6100140",
+     "where": "Boquete, Chiriquí · hora sin publicar",
+     "tipo": "tradiciones",
+     "estado": "warn",
+     "estadoTxt": "Hora por confirmar"
+    },
+    {
      "d": "2026-12-26",
      "name": "Fonseca",
      "url": "https://www.laestrella.com.pa/vida-y-cultura/farandula/de-gloria-trevi-a-rawayana-los-conciertos-imperdibles-en-panama-para-cerrar-2026-FN26095536",
@@ -645,6 +697,16 @@ const REPORT = {
      "nuevo": true
     },
     {
+     "nuevo": true,
+     "d": "2026-12-26",
+     "name": "Desfile navideño de Dolega",
+     "url": "https://www.telemetro.com/desfiles-navidenos/desfiles-navidenos-panama-conoce-las-fechas-y-horarios-las-proximas-actividades-n6100140",
+     "where": "Dolega, Chiriquí · 5:00 p.m.",
+     "tipo": "tradiciones",
+     "estado": "ok",
+     "estadoTxt": "Confirmado"
+    },
+    {
      "d": "2026-12-31",
      "name": "La Doce: Fiesta de Fin de Año",
      "url": "https://www.telemetro.com/nacionales/festival-fin-ano-2026-anuncian-fiesta-la-doce-artistas-nacionales-e-internacionales-n6099970",
@@ -652,7 +714,8 @@ const REPORT = {
      "tipo": "fiestas",
      "estado": "ok",
      "estadoTxt": "Confirmado",
-     "nuevo": true
+     "nuevo": true,
+     "note": "Fuegos artificiales a medianoche; artistas aún sin anunciar (Crítica, 26 nov 2026)."
     },
     {
      "d": "2027-01-02",
@@ -747,6 +810,17 @@ const REPORT = {
      "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
     },
     {
+     "nuevo": true,
+     "d": "2027-01-15",
+     "name": "Luar La L",
+     "url": "https://ventas.ticketpluspty.com/",
+     "where": "Aurora at Soho, Ciudad de Panamá · 7:00 p.m.",
+     "tipo": "musica",
+     "estado": "warn",
+     "estadoTxt": "Año por confirmar",
+     "fuente": "Listado en TicketPlus sin año; hora según un listado de La Prensa"
+    },
+    {
      "d": "2027-01-16",
      "name": "New Balance El Valle Panamá",
      "url": "https://itra.run/Races/RaceDetails/NEW.BALANCE.EL.VALLE.PANAMA.EL.VALLE.ULTRA.50.KM/2027/120906",
@@ -799,6 +873,17 @@ const REPORT = {
      "end": "24",
      "nuevo": true,
      "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
+    },
+    {
+     "nuevo": true,
+     "d": "2027-01-24",
+     "name": "Desafío Rosa (ciclismo)",
+     "url": "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-2-de-diciembre-de-2026-DH27750524",
+     "where": "Sale de ANCEC Veraguas, Santiago · inscripción con jersey y medalla",
+     "tipo": "deportes",
+     "estado": "warn",
+     "estadoTxt": "Hora por confirmar",
+     "fuente": "Nota breve en Caldo Deportivo, Metro Libre (2 dic 2026)"
     },
     {
      "d": "2027-01-28",
@@ -978,6 +1063,17 @@ const REPORT = {
      "fuente": "Calendario Nacional de Ferias 2027 del MIDA (La Estrella, 13 nov 2026)"
     },
     {
+     "nuevo": true,
+     "d": "2027-03-04",
+     "name": "Midnight Generation, Rooted Tour 2027",
+     "url": "https://ventas.ticketpluspty.com/",
+     "where": "Aurora at Soho, Ciudad de Panamá · Concierto",
+     "tipo": "musica",
+     "estado": "ok",
+     "estadoTxt": "A la venta",
+     "fuente": "Listado en TicketPlus"
+    },
+    {
      "d": "2027-03-05",
      "name": "Tribal Gathering 2027",
      "url": "https://www.technoairlines.com/techno-festivals/panama",
@@ -1104,10 +1200,10 @@ const REPORT = {
    "opps": [
     {
      "p": "alta",
-     "ev": "Desfile de Navidad City of Stars (12 dic)",
+     "ev": "Desfiles navideños (City of Stars y Penonomé 12 dic; San Miguelito, Arraiján y David 19 dic; Boquete 25 y Dolega 26 dic)",
      "who": "Bandas, batuteras, carrozas y familias a lo largo de la ruta",
      "acceso": "Público en la Cinta Costera; pedir a la Alcaldía un punto fijo en la ruta",
-     "contacto": "Alcaldía de Panamá",
+     "contacto": "Alcaldías de Panamá, Penonomé, San Miguelito, Arraiján, David, Boquete y Dolega",
      "when": "Esta semana"
     },
     {
@@ -1343,6 +1439,18 @@ const REPORT = {
     [
      "Panamá América: Mil Polleras y carnavales de Azuero tras el sismo",
      "https://www.panamaamerica.com.pa/provincias/habra-mil-polleras-y-carnavales-en-azuero-en-2027-danos-en-templos-y-espacios-publicos-mantienen-en-vilo-las-festividades-1281966"
+    ],
+    [
+     "Telemetro: desfiles navideños, fechas y horarios",
+     "https://www.telemetro.com/desfiles-navidenos/desfiles-navidenos-panama-conoce-las-fechas-y-horarios-las-proximas-actividades-n6100140"
+    ],
+    [
+     "Telemetro: calendario navideño de la Alcaldía",
+     "https://www.telemetro.com/nacionales/alcaldia-panama-anuncia-calendario-actividades-encendido-del-arbol-y-desfile-navidad-n6099626"
+    ],
+    [
+     "TicketPlus Panamá",
+     "https://ventas.ticketpluspty.com/"
     ]
    ]
   },
@@ -1355,10 +1463,10 @@ const REPORT = {
     "carabobo": "Carabobo",
     "aragua": "Aragua"
    },
-   "lead": "De aquí a fin de marzo hay 57 eventos públicos en Caracas, Miranda, Carabobo y Aragua. Los mejores para Flashea son el Maratón CAF (21 feb, unos 8.000 corredores) y la Semana Santa en Caracas. Muchos organizadores aún no publican sus fechas, así que buena parte está por confirmar.",
+   "lead": "De aquí a fin de marzo hay 66 eventos públicos en Caracas, Miranda, Carabobo y Aragua. Los mejores para Flashea son el Maratón CAF (21 feb, unos 8.000 corredores) y la Semana Santa en Caracas. Chacao suspendió sus festividades navideñas públicas, y muchos organizadores aún no publican fechas.",
    "stats": [
     {
-     "n": "57",
+     "n": "66",
      "t": "eventos con fecha (dic–mar)"
     },
     {
@@ -1366,11 +1474,11 @@ const REPORT = {
      "t": "oportunidades de prioridad alta"
     },
     {
-     "n": "6 feb",
-     "t": "el día más cargado: 4 eventos"
+     "n": "4 dic",
+     "t": "el día más cargado: 5 eventos"
     },
     {
-     "n": "23",
+     "n": "30",
      "t": "con fecha confirmada"
     }
    ],
@@ -1437,6 +1545,31 @@ const REPORT = {
      "note": "Encendido el 17 nov con plantas eléctricas por los apagones. Agenda por día sin publicar."
     },
     {
+     "nuevo": true,
+     "d": "2026-12-02",
+     "end": "23",
+     "name": "Navidad en el Parque Metropolitano de San Diego",
+     "url": "https://valenciainforma.over-blog.com/2026/11/alcalde-leon-jurado-laurentin-dio-inicio-a-la-navidad-2026-en-san-diego-con-el-tradicional-encendido-del-arbol-fotos.html",
+     "where": "Parque Metropolitano, San Diego, Carabobo · atracciones, grupos musicales y emprendedores",
+     "tipo": "fiestas",
+     "zona": "carabobo",
+     "estado": "ok",
+     "estadoTxt": "En curso",
+     "note": "Abrió el 29 nov con el encendido del árbol (más de 15.000 asistentes)."
+    },
+    {
+     "nuevo": true,
+     "d": "2026-12-02",
+     "end": "12",
+     "name": "Regalo Navideño 2026: Conservatorio de Música de Carabobo",
+     "url": "https://fm.uc.edu.ve/2026/12/02/consermuca-arranco-temporada-de-conciertos-regalo-navideno/10/",
+     "where": "Varias sedes de Valencia, Carabobo · cierre el 12 dic, 5:00 p.m., Centro Social Ítalo Venezolano",
+     "tipo": "musica",
+     "zona": "carabobo",
+     "estado": "ok",
+     "estadoTxt": "En curso"
+    },
+    {
      "d": "2026-12-04",
      "name": "Cusica Fest 2026, 5.ª edición",
      "url": "https://eldiario.com/2026/06/15/cusica-fest-2026/",
@@ -1459,7 +1592,7 @@ const REPORT = {
      "estadoTxt": "Por confirmar",
      "nuevo": true,
      "end": "6",
-     "note": "No hay fuente de 2026: las notas de La Carlota en diciembre son de 2025. Preguntar a @topspeedvzla."
+     "note": "No hay fuente de 2026: las notas de La Carlota en diciembre son de 2025. Preguntar a @topspeedvzla. Esos mismos días el Parque Simón Bolívar de La Carlota recibe FITVEN, lo que hace dudar de Top Speed allí."
     },
     {
      "d": "2026-12-04",
@@ -1472,6 +1605,29 @@ const REPORT = {
      "estadoTxt": "Confirmado",
      "nuevo": true,
      "fuente": "Resumen de conciertos de diciembre de 2001online (28 nov 2026)"
+    },
+    {
+     "nuevo": true,
+     "d": "2026-12-04",
+     "end": "6",
+     "name": "XIX FITVEN 2026, Feria Internacional de Turismo",
+     "url": "https://mippci.gob.ve/caracas-recibira-la-xix-fitven-2026/",
+     "where": "Parque Simón Bolívar (La Carlota), Caracas · feria con conciertos; transporte gratis desde el metro Altamira y Miranda",
+     "tipo": "fiestas",
+     "zona": "caracas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado"
+    },
+    {
+     "nuevo": true,
+     "d": "2026-12-04",
+     "name": "IV Festival de Aguinaldos «Otilio Galíndez», final",
+     "url": "https://www.ciudadvalencia.com.ve/iv-festival-de-aguinaldos-otilio-galindez/",
+     "where": "Plazoleta Alfredo Sadel, Teatro Municipal, Valencia, Carabobo · 7:00 p.m., entrada libre",
+     "tipo": "tradiciones",
+     "zona": "carabobo",
+     "estado": "ok",
+     "estadoTxt": "Confirmado"
     },
     {
      "d": "2026-12-05",
@@ -1494,6 +1650,32 @@ const REPORT = {
      "estado": "ok",
      "estadoTxt": "Confirmado",
      "nuevo": true
+    },
+    {
+     "nuevo": true,
+     "d": "2026-12-05",
+     "end": "13",
+     "name": "El Cascanueces, Ballet Teresa Carreño",
+     "url": "https://eldiario.com/2026/12/01/eventos-culturales-caracas-diciembre/",
+     "where": "Teatro Teresa Carreño, Libertador, Caracas · funciones de 5 a 50 USD",
+     "tipo": "musica",
+     "zona": "caracas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "fuente": "Agenda de diciembre de El Diario (1 dic 2026)"
+    },
+    {
+     "nuevo": true,
+     "d": "2026-12-10",
+     "end": "12",
+     "name": "Brray, Corazón Roto Tour",
+     "url": "https://www.vamoseventos.com/caracas/entradas/maketicket",
+     "where": "Caracas (10 dic) y Guatire, Zamora, Miranda (12 dic) · recintos sin publicar",
+     "tipo": "musica",
+     "zona": "caracas",
+     "estado": "warn",
+     "estadoTxt": "Recinto por confirmar",
+     "fuente": "Solo aparece en el listado de la boletera MakeTicket"
     },
     {
      "d": "2026-12-11",
@@ -1530,6 +1712,17 @@ const REPORT = {
      "estadoTxt": "Confirmado",
      "nuevo": true,
      "end": "13"
+    },
+    {
+     "nuevo": true,
+     "d": "2026-12-12",
+     "name": "Bahiano, Tour 2026",
+     "url": "https://www.elfarandi.com/2026/11/13/bahiano-confirma-concierto-caracas/",
+     "where": "Concha Acústica del Parque Simón Bolívar, Caracas · puertas 6:00 p.m., show 9:00 p.m., +16",
+     "tipo": "musica",
+     "zona": "caracas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado"
     },
     {
      "d": "2026-12-13",
@@ -1601,7 +1794,7 @@ const REPORT = {
      "estadoTxt": "Por confirmar",
      "nuevo": true,
      "end": "24",
-     "note": "Tradición fija del 16 al 24 dic; agenda 2026 sin publicar. Muchos niños: cuidar la venta de fotos de menores."
+     "note": "Tradición fija del 16 al 24 dic; agenda 2026 sin publicar. Muchos niños: cuidar la venta de fotos de menores. Chacao suspendió sus festividades navideñas públicas (1 dic): confirmar si sus patinatas siguen."
     },
     {
      "d": "2026-12-17",
@@ -1688,6 +1881,18 @@ const REPORT = {
      "fuente": "Solo en el resumen de conciertos de diciembre de 2001online (28 nov 2026)"
     },
     {
+     "nuevo": true,
+     "d": "2026-12-19",
+     "name": "50 aniversario del CCCT",
+     "url": "https://www.vamoseventos.com/caracas/entradas/maketicket",
+     "where": "CCCT, Chuao, Baruta, Miranda · evento con entrada",
+     "tipo": "fiestas",
+     "zona": "miranda",
+     "estado": "warn",
+     "estadoTxt": "Detalles sin publicar",
+     "fuente": "Solo aparece en el listado de la boletera MakeTicket"
+    },
+    {
      "d": "2026-12-20",
      "name": "FemaRun Puerto Cabello 2026",
      "url": "https://www.caraboborunners.com/femarun-pto-cabello-26/",
@@ -1727,14 +1932,14 @@ const REPORT = {
     {
      "d": "2026-12-31",
      "name": "Fin de año en Plaza Francia de Altamira",
-     "url": "https://eldiario.com/2025/12/30/vias-cerradas-en-chacao-celebracion-de-fin-de-ano-altamira/",
+     "url": "https://eldiario.com/2026/12/02/suspension-navidad-chacao/",
      "where": "Plaza Francia, Chacao, Miranda · desde las 7:00 p.m.",
      "tipo": "fiestas",
      "zona": "miranda",
-     "estado": "warn",
-     "estadoTxt": "Por confirmar",
+     "estado": "bad",
+     "estadoTxt": "Probablemente suspendido",
      "nuevo": true,
-     "note": "Se hizo en 2024 y 2025; anuncio de 2026 pendiente."
+     "note": "El 1 dic la Alcaldía de Chacao suspendió los conciertos y festividades navideñas en espacios públicos (solo misas y rosarios); las notas no nombran el fin de año, pero queda cubierto. Pirotecnia prohibida."
     },
     {
      "d": "2026-12-31",
@@ -2043,6 +2248,17 @@ const REPORT = {
      "note": "San José es el 19 de marzo; rango estimado."
     },
     {
+     "nuevo": true,
+     "d": "2027-03-13",
+     "name": "Silvestre Dangond",
+     "url": "https://meridiano.net/farandula/silvestre-dangond-dara-un-gigantesco-concierto-en-venezuela-cuando-y-donde-202612116310",
+     "where": "Estadio Monumental, La Rinconada, Caracas · preventa desde el 2 dic",
+     "tipo": "musica",
+     "zona": "caracas",
+     "estado": "ok",
+     "estadoTxt": "Confirmado"
+    },
+    {
      "d": "2027-03-16",
      "name": "Palmeros de Chacao",
      "url": "https://eldiario.com/2025/04/13/que-la-palma-te-acompane-tradicion-chacao-perdura-en-el-tiempo/",
@@ -2133,10 +2349,10 @@ const REPORT = {
     },
     {
      "p": "media",
-     "ev": "Navidad y fin de año en El Hatillo, Los Próceres y Altamira",
+     "ev": "Navidad y fin de año en El Hatillo, Los Próceres y San Diego",
      "who": "Familias y grupos en plazas",
-     "acceso": "Público; Chacao hizo solo un encendido simbólico, confirmar su fin de año",
-     "contacto": "Alcaldías de Chacao, El Hatillo y Caracas",
+     "acceso": "Público; Chacao suspendió sus festividades navideñas (1 dic), así que Altamira queda fuera",
+     "contacto": "Alcaldías de El Hatillo, Caracas y San Diego",
      "when": "Esta semana"
     },
     {
@@ -2157,7 +2373,7 @@ const REPORT = {
     },
     {
      "p": "baja",
-     "ev": "Conciertos (Shakira, Marc Anthony, Morat, Yorghaki, Chyno y Nacho)",
+     "ev": "Conciertos (Shakira, Marc Anthony, Morat, Silvestre Dangond, Chyno y Nacho)",
      "who": "Decenas de miles de asistentes",
      "acceso": "Con entrada; cámaras profesionales prohibidas sin acreditación",
      "contacto": "Cúsica y MiTickera",
@@ -2280,6 +2496,38 @@ const REPORT = {
     [
      "El Diario: calendario LVBP 2026-2027",
      "https://eldiario.com/2026/10/12/calendario-lvbp-2026-2027/"
+    ],
+    [
+     "El Diario: Chacao suspende la Navidad",
+     "https://eldiario.com/2026/12/02/suspension-navidad-chacao/"
+    ],
+    [
+     "Mippci: XIX FITVEN 2026",
+     "https://mippci.gob.ve/caracas-recibira-la-xix-fitven-2026/"
+    ],
+    [
+     "El Farandi: Bahiano en Caracas",
+     "https://www.elfarandi.com/2026/11/13/bahiano-confirma-concierto-caracas/"
+    ],
+    [
+     "Meridiano: Silvestre Dangond en Caracas",
+     "https://meridiano.net/farandula/silvestre-dangond-dara-un-gigantesco-concierto-en-venezuela-cuando-y-donde-202612116310"
+    ],
+    [
+     "Valencia Informa: Navidad en San Diego",
+     "https://valenciainforma.over-blog.com/2026/11/alcalde-leon-jurado-laurentin-dio-inicio-a-la-navidad-2026-en-san-diego-con-el-tradicional-encendido-del-arbol-fotos.html"
+    ],
+    [
+     "UC: Regalo Navideño de Consermuca",
+     "https://fm.uc.edu.ve/2026/12/02/consermuca-arranco-temporada-de-conciertos-regalo-navideno/10/"
+    ],
+    [
+     "Ciudad Valencia: Festival de Aguinaldos",
+     "https://www.ciudadvalencia.com.ve/iv-festival-de-aguinaldos-otilio-galindez/"
+    ],
+    [
+     "MakeTicket en Vamos Eventos",
+     "https://www.vamoseventos.com/caracas/entradas/maketicket"
     ]
    ]
   }
