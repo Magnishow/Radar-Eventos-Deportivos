@@ -226,16 +226,16 @@ footer img { width: 28px; height: 28px; border-radius: 7px; }
 /* ===== DATOS DEL INFORME: lo único que cambia cada semana ===== */
 const REPORT = {
  "semana": "2026-12-14",
- "actualizado": "2026-12-16T07:30",
+ "actualizado": "2026-12-16T10:30",
  "horizonte": "Diciembre 2026 – abril 2027",
  "paises": {
   "pa": {
    "nombre": "Panamá",
    "alcance": "Todo el país",
-   "lead": "De aquí a mediados de abril hay 91 eventos públicos en Panamá donde Flashea podría llevar fotógrafos. Los de más potencial son los Carnavales (6–9 feb), ya con las dos calles de Las Tablas confirmadas, y el Desfile de las Mil Polleras (16 ene); antes quedan los últimos desfiles navideños (18 al 26 dic), y el sábado 19 dic es el día más cargado, con 11 eventos.",
+   "lead": "De aquí a mediados de abril hay 98 eventos públicos en Panamá donde Flashea podría llevar fotógrafos. Los de más potencial son los Carnavales (6–9 feb), ya con las dos calles de Las Tablas confirmadas, y el Desfile de las Mil Polleras (16 ene); antes quedan los últimos desfiles navideños (18 al 26 dic), y el sábado 19 dic es el día más cargado, con 13 eventos.",
    "stats": [
     {
-     "n": "91",
+     "n": "98",
      "t": "eventos con fecha (dic–abr)"
     },
     {
@@ -244,10 +244,10 @@ const REPORT = {
     },
     {
      "n": "19 dic",
-     "t": "el día más cargado: 11 eventos"
+     "t": "el día más cargado: 13 eventos"
     },
     {
-     "n": "19",
+     "n": "26",
      "t": "nuevos esta semana"
     }
    ],
@@ -274,6 +274,18 @@ const REPORT = {
     }
    ],
    "events": [
+    {
+     "d": "2026-11-29",
+     "end": "2027-01-10",
+     "name": "Casco Christmas / Casco on Ice (pista de patinaje)",
+     "url": "https://www.telemetro.com/nacionales/casco-on-ice-pista-patinaje-llega-al-casco-antiguo-este-domingo-29-noviembre-n6099865",
+     "where": "Plaza Boyacá, Casco Antiguo, Ciudad de Panamá · entrada B/.10",
+     "tipo": "fiestas",
+     "estado": "ok",
+     "estadoTxt": "Abierta hasta el 10 ene",
+     "nuevo": true,
+     "note": "Empezó el 29 nov y sigue abierta todo el período."
+    },
     {
      "d": "2026-12-12",
      "end": "18",
@@ -316,6 +328,17 @@ const REPORT = {
      "estadoTxt": "Confirmado",
      "fuente": "Mención en la agenda de diciembre de Telemetro",
      "nuevo": true
+    },
+    {
+     "d": "2026-12-17",
+     "name": "El Cascanueces (Ballet Nacional) con la Orquesta Filarmónica, función en Colón",
+     "url": "https://www.prensa.com/vivir/navidad-2026-conciertos-ballet-y-festivales-forman-parte-de-la-agenda-cultural-en-panama/",
+     "where": "Colón · lugar exacto y hora sin publicar",
+     "tipo": "musica",
+     "estado": "warn",
+     "estadoTxt": "Fecha confirmada, lugar por confirmar",
+     "nuevo": true,
+     "note": "Gira navideña de MiCultura: Teatro Nacional 5–13 dic, Parque Omar 15 dic, Colón 17 dic y Catedral 19 dic."
     },
     {
      "d": "2026-12-18",
@@ -391,9 +414,10 @@ const REPORT = {
      "url": "https://www.telemetro.com/nacionales/alcaldia-panama-anuncia-calendario-actividades-encendido-del-arbol-y-desfile-navidad-n6099626",
      "where": "Parque Norte, Ciudad de Panamá · 5:00 p.m., gratis",
      "tipo": "musica",
-     "estado": "ok",
-     "estadoTxt": "Confirmado",
-     "fuente": "Calendario oficial del Festival City of Stars publicado por la Alcaldía de Panamá (Telemetro)"
+     "estado": "warn",
+     "estadoTxt": "Sede por confirmar",
+     "fuente": "Calendario oficial del Festival City of Stars publicado por la Alcaldía de Panamá (Telemetro)",
+     "note": "TVN (15 dic) pone el concierto navideño de Panamá Norte del sábado 19 en el Parque Rach, Ernesto Córdoba, a las 5:00 p.m. (Banda Sinfónica Municipal y bandas escolares), sin mencionar el Parque Norte: puede ser cambio de sede."
     },
     {
      "d": "2026-12-19",
@@ -468,6 +492,29 @@ const REPORT = {
      "estadoTxt": "Hora y ruta por confirmar",
      "nuevo": true,
      "fuente": "Solo aparece en una mención corta de la agenda de desfiles de Metro Libre (4 dic 2026)"
+    },
+    {
+     "d": "2026-12-19",
+     "name": "El Cascanueces (Ballet Nacional) en la Catedral del Casco Antiguo",
+     "url": "https://micultura.gob.pa/2026/12/10/el-cascanueces-lleva-la-magia-de-la-navidad-a-cuatro-escenarios/",
+     "where": "Catedral Metropolitana, Casco Antiguo, Ciudad de Panamá · hora sin publicar",
+     "tipo": "musica",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Nota de MiCultura (10 dic 2026), recogida por Prensa y Telemetro"
+    },
+    {
+     "d": "2026-12-19",
+     "name": "Juegos Navideños de Colón, Infantil y Open 2026 (ajedrez)",
+     "url": "https://www.metrolibre.com/deportes/la-navidad-se-toma-el-deporte-EJ27952521",
+     "where": "CIDETE, CRU Colón · desde las 9:00 a.m.",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "note": "Torneo infantil del Club Pro Ajedrez de Colón.",
+     "fuente": "Mención corta en la agenda deportiva de Metro Libre (11 dic 2026)"
     },
     {
      "d": "2026-12-21",
@@ -604,6 +651,19 @@ const REPORT = {
      "fuente": "Programa navideño del Ministerio de Cultura (Panamá América, 30 nov 2026); lugar exacto y hora sin publicar"
     },
     {
+     "d": "2027-01-04",
+     "end": "6",
+     "name": "Encuentro Folclórico del Canajagua y Drama de los Reyes Magos de Macaracas",
+     "url": "https://www.tvn-2.com/nacionales/macaracas-celebrara-dia-reyes-reactivar-economia-terremoto_1_2275330.html",
+     "where": "Plaza pública de Macaracas, Los Santos · 6 ene: misa campal 5:00 p.m. y Drama de Reyes",
+     "tipo": "tradiciones",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "note": "Se mantiene pese a los daños del terremoto. 4 ene: concursos; 5 ene: presentaciones culturales.",
+     "fuente": "TVN, 14 dic 2026"
+    },
+    {
      "d": "2027-01-06",
      "end": "17",
      "name": "Feria Internacional de las Flores y del Café",
@@ -625,6 +685,17 @@ const REPORT = {
      "estado": "warn",
      "estadoTxt": "Lugar por confirmar",
      "note": "La Alcaldía confirma el 6 y 7 de enero de 2027 y las tres zonas; los lugares exactos siguen sin publicar."
+    },
+    {
+     "d": "2027-01-10",
+     "name": "Santa Marta Pedregoso Trail",
+     "url": "https://soylamarca.com/evento/santa-marta-pedregoso-trail-2026",
+     "where": "Iglesia de Santa Marta, Las Tablas, Los Santos · 6:30 a.m.; 10K y 21K",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Inscripciones abiertas",
+     "nuevo": true,
+     "note": "La URL dice 2026, pero la página da el 10 de enero de 2027."
     },
     {
      "d": "2027-01-13",
@@ -912,6 +983,17 @@ const REPORT = {
      "estadoTxt": "Confirmada"
     },
     {
+     "d": "2027-02-14",
+     "name": "Media Maratón del Café",
+     "url": "https://soylamarca.com/evento/media-maraton-del-cafe-2026",
+     "where": "Parque Paseo de los Novios, Bajo Boquete, Chiriquí · 6:00 a.m.; 5K, 10K y 21K",
+     "tipo": "deportes",
+     "estado": "ok",
+     "estadoTxt": "Inscripciones abiertas",
+     "nuevo": true,
+     "note": "La URL dice 2026, pero la página da el 14 feb 2027. Mismo día que la Carrera Año Nuevo Chino."
+    },
+    {
      "d": "2027-02-18",
      "end": "21",
      "name": "The Panama Championship",
@@ -971,7 +1053,7 @@ const REPORT = {
      "tipo": "deportes",
      "estado": "ok",
      "estadoTxt": "Cupos agotados",
-     "note": "Los 1.600 cupos están vendidos (Infobae, 22 nov 2026); Ahotu también da el 28 feb."
+     "note": "Los 1.600 cupos están vendidos (Infobae, 22 nov; Crítica). Finishers dice «finales de marzo», pero Crítica, Ahotu e Infobae mantienen el 28 feb."
     },
     {
      "d": "2027-03-04",
@@ -1013,7 +1095,7 @@ const REPORT = {
      "tipo": "musica",
      "estado": "warn",
      "estadoTxt": "Recinto por confirmar",
-     "note": "Panatickets lo vende como «Macrofest Panamá 2027», 6 mar, desde $41. Un agregador lo ubica en el Autódromo Panamá, sin confirmación del recinto. Otro listado pone Macrofest el 19–20 mar: revisar si son el mismo evento."
+     "note": "Panatickets lo vende como «Macrofest Panamá 2027», 6 mar, desde $41. Un agregador lo ubica en el Autódromo Panamá, sin confirmación del recinto. Otro listado pone Macrofest el 19–20 mar: revisar si son el mismo evento. Ticketle lo ubica en el Figali Convention Center."
     },
     {
      "d": "2027-03-07",
@@ -1324,6 +1406,14 @@ const REPORT = {
      "acceso": "Solo prensa acreditada",
      "contacto": "PGA Tour",
      "when": "Probablemente cerrado"
+    },
+    {
+     "p": "media",
+     "ev": "Media Maratón del Café (14 feb, Boquete)",
+     "who": "Corredores de 5K, 10K y 21K por Bajo Boquete",
+     "acceso": "Ruta pública; meta en el Parque Paseo de los Novios",
+     "contacto": "Organizador vía Soy La Marca",
+     "when": "Enero, cuando se conozca el número de inscritos"
     }
    ],
    "sources": [
@@ -1674,6 +1764,34 @@ const REPORT = {
     [
      "Caldo Deportivo del 14 de diciembre de 2026 (Metro Libre)",
      "https://www.metrolibre.com/caldo-deportivo/caldo-deportivo-del-14-de-diciembre-de-2026-IK27964369"
+    ],
+    [
+     "TVN: Macaracas celebrará el Día de Reyes (14 dic 2026)",
+     "https://www.tvn-2.com/nacionales/macaracas-celebrara-dia-reyes-reactivar-economia-terremoto_1_2275330.html"
+    ],
+    [
+     "TVN: conciertos navideños gratis en Panamá Norte y Este (15 dic 2026)",
+     "https://www.tvn-2.com/nacionales/navidad-planes-fin-de-semana-conciertos_1_2275603.html"
+    ],
+    [
+     "Metro Libre: La Navidad se toma el deporte (11 dic 2026)",
+     "https://www.metrolibre.com/deportes/la-navidad-se-toma-el-deporte-EJ27952521"
+    ],
+    [
+     "Prensa: Navidad 2026, conciertos, ballet y festivales",
+     "https://www.prensa.com/vivir/navidad-2026-conciertos-ballet-y-festivales-forman-parte-de-la-agenda-cultural-en-panama/"
+    ],
+    [
+     "Telemetro: Casco on Ice",
+     "https://www.telemetro.com/nacionales/casco-on-ice-pista-patinaje-llega-al-casco-antiguo-este-domingo-29-noviembre-n6099865"
+    ],
+    [
+     "Soy La Marca: calendario de eventos",
+     "https://soylamarca.com/calendario-de-eventos"
+    ],
+    [
+     "Crítica: Ironman 70.3 Panamá 2027 llegó al límite",
+     "https://www.critica.com.pa/deportes/ironman-703-panama-2027-llego-al-limite-de-inscripcion-521692"
     ]
    ]
   },
@@ -1686,10 +1804,10 @@ const REPORT = {
     "carabobo": "Carabobo",
     "aragua": "Aragua"
    },
-   "lead": "De aquí a mediados de abril hay 78 eventos públicos en Caracas, Miranda, Carabobo y Aragua. Los mejores para Flashea son el Maratón CAF (21 feb, unos 8.000 corredores) y la Semana Santa en Caracas. Esta semana siguen las misas de aguinaldo en Libertador (16–24 dic) y la Patinata MoDo (20 dic) se mantiene, aunque Chacao suspendió sus festividades públicas y el fin de año en Altamira probablemente no se haga.",
+   "lead": "De aquí a mediados de abril hay 83 eventos públicos en Caracas, Miranda, Carabobo y Aragua. Los mejores para Flashea son el Maratón CAF (21 feb, unos 8.000 corredores) y la Semana Santa en Caracas. Esta semana siguen las misas de aguinaldo en Libertador (16–24 dic) y la Patinata MoDo (20 dic) se mantiene, aunque Chacao suspendió sus festividades públicas; la temporada regular de la LVBP ya terminó en Caracas y sigue en Valencia y Maracay hasta el 27 dic.",
    "stats": [
     {
-     "n": "78",
+     "n": "83",
      "t": "eventos con fecha (dic–abr)"
     },
     {
@@ -1698,10 +1816,10 @@ const REPORT = {
     },
     {
      "n": "18 dic",
-     "t": "el día más cargado: 6 eventos"
+     "t": "el día más cargado: 7 eventos"
     },
     {
-     "n": "37",
+     "n": "42",
      "t": "con fecha confirmada"
     }
    ],
@@ -1741,18 +1859,6 @@ const REPORT = {
      "fuente": "Ciudad Valencia (30 nov 2026)",
      "nuevo": true,
      "end": "2026-12-31"
-    },
-    {
-     "d": "2026-12-01",
-     "end": "27",
-     "name": "LVBP: clásicos Leones vs. Magallanes y juegos de Tigres",
-     "url": "https://eldiario.com/2026/12/01/eventos-culturales-caracas-diciembre/",
-     "where": "Monumental (La Rinconada, Caracas), José Bernardo Pérez (Valencia) y José Pérez Colmenares (Maracay) · temporada regular hasta el 27 dic",
-     "tipo": "deportes",
-     "zona": "caracas",
-     "estado": "warn",
-     "estadoTxt": "Por confirmar",
-     "note": "Leones en casa: 3 y 4 dic vs. Zulia (7:00 p.m.), 5 dic vs. Caribes (8:00 p.m.), 6 dic vs. Caribes (5:00 p.m.) y 13 dic vs. La Guaira (1:00 p.m.). El clásico del 17 nov llevó 39.031 personas."
     },
     {
      "d": "2026-12-01",
@@ -1870,6 +1976,18 @@ const REPORT = {
      "nuevo": true,
      "note": "La programación corre hasta el 31 dic, sin fechas ni horas por actividad.",
      "fuente": "Programación por municipios de 2001online (5 dic 2026)"
+    },
+    {
+     "d": "2026-12-16",
+     "end": "27",
+     "name": "LVBP: final de la temporada regular (Navegantes del Magallanes y Tigres de Aragua)",
+     "url": "https://eldiario.com/2026/12/01/eventos-culturales-caracas-diciembre/",
+     "where": "Estadio José Bernardo Pérez (Valencia) y José Pérez Colmenares (Maracay) · temporada regular hasta el 27 dic",
+     "tipo": "deportes",
+     "zona": "carabobo",
+     "estado": "warn",
+     "estadoTxt": "Por confirmar",
+     "note": "Los Leones jugaron su último partido regular en el Monumental el 15 dic: ya no quedan juegos de temporada regular en Caracas (El Diario, 15 dic)."
     },
     {
      "d": "2026-12-16",
@@ -2026,6 +2144,19 @@ const REPORT = {
      "fuente": "Mención en la agenda navideña de El Diario (2 dic) y 2001online."
     },
     {
+     "d": "2026-12-18",
+     "name": "Alleh, «Cuando Sea Grande»",
+     "url": "https://www.elflowvenezuela.org.ve/alleh-a-punto-de-agotar-entradas-en-el-forum-de-valencia-con-su-show-musical-cuando-sea-grande/",
+     "where": "Forum de Valencia, Valencia, Carabobo · viernes, hora sin publicar",
+     "tipo": "musica",
+     "zona": "carabobo",
+     "estado": "ok",
+     "estadoTxt": "Confirmado; entradas casi agotadas",
+     "nuevo": true,
+     "note": "Presentación de su primer álbum solista.",
+     "fuente": "El Flow Venezuela, 14 dic 2026"
+    },
+    {
      "d": "2026-12-19",
      "name": "El Calvario Puertas Abiertas",
      "url": "https://www.ntn24.com/noticias-actualidad/parranda-proyeccion-fotografica-y-gastronomia-llegaran-al-calvario-puertas-abiertas-el-colorido-barrio-de-el-hatillo-529649",
@@ -2102,7 +2233,44 @@ const REPORT = {
      "zona": "miranda",
      "estado": "ok",
      "estadoTxt": "Confirmada pese a la suspensión de Chacao",
-     "note": "Patinata de 3:30 a 6:30 p.m., show infantil a las 3:00 y recorrido de Santa de 5:00 a 6:00. Av. Ávila cerrada."
+     "note": "Patinata de 3:30 a 6:30 p.m., show infantil a las 3:00 y recorrido de Santa de 5:00 a 6:00. Av. Ávila cerrada. La organiza MoDo, no la alcaldía; verificar que se mantiene el cierre de la Av. Ávila."
+    },
+    {
+     "d": "2026-12-24",
+     "name": "Cena de Navidad con Luis Pérez y su Orquesta La Número 1",
+     "url": "https://elestimulo.com/de-interes/2026-12-08/caracas-diciembre-planes/",
+     "where": "Hotel Eurobuilding, Chuao, Baruta, Miranda · hora sin publicar",
+     "tipo": "fiestas",
+     "zona": "miranda",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "fuente": "Mención en la agenda de diciembre de El Estímulo (8 dic 2026)"
+    },
+    {
+     "d": "2026-12-24",
+     "name": "Gran Cena de Navidad del Hesperia Valencia",
+     "url": "https://fm.uc.edu.ve/2026/12/04/billos-caracas-boys-y-los-reyes-de-la-demencia-despediran-el-2026-en-hesperia-valencia/14/",
+     "where": "Hotel Hesperia WTC Valencia, Naguanagua, Carabobo · cena buffet, Grupo Musical Aries, DJs, área infantil y Santa Claus",
+     "tipo": "fiestas",
+     "zona": "carabobo",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "note": "Entradas en la taquilla del hotel."
+    },
+    {
+     "d": "2026-12-24",
+     "name": "Pastores de San Joaquín",
+     "url": "https://www.mincultura.gob.ve/eventos/fiesta-de-los-pastores-del-nino-jesus/",
+     "where": "Calles e iglesia de San Joaquín, Carabobo · parranda y misa de gallo",
+     "tipo": "tradiciones",
+     "zona": "carabobo",
+     "estado": "warn",
+     "estadoTxt": "Fecha tradicional; sin programa 2026",
+     "nuevo": true,
+     "note": "Patrimonio cultural de Carabobo, desde 1920. Hay presentaciones desde el primer domingo de diciembre.",
+     "fuente": "Ficha general de MinCultura; no hay anuncio de 2026"
     },
     {
      "d": "2026-12-28",
@@ -2188,6 +2356,18 @@ const REPORT = {
      "fuente": "Agenda de diciembre de El Estímulo (8 dic 2026)"
     },
     {
+     "d": "2026-12-31",
+     "name": "Fin de año en el Hesperia Valencia: Billo's Caracas Boys y Los Reyes de la Demencia",
+     "url": "https://fm.uc.edu.ve/2026/12/04/billos-caracas-boys-y-los-reyes-de-la-demencia-despediran-el-2026-en-hesperia-valencia/14/",
+     "where": "Hotel Hesperia WTC Valencia, Naguanagua, Carabobo · cena buffet, fuego frío, DJs, hora loca y conteo",
+     "tipo": "fiestas",
+     "zona": "carabobo",
+     "estado": "ok",
+     "estadoTxt": "Confirmado",
+     "nuevo": true,
+     "note": "Entradas en la taquilla del hotel."
+    },
+    {
      "d": "2027-01-02",
      "end": "21",
      "name": "LVBP: Round Robin",
@@ -2195,9 +2375,9 @@ const REPORT = {
      "where": "Caracas, Valencia o Maracay, según los clasificados · 16 juegos por equipo",
      "tipo": "deportes",
      "zona": "caracas",
-     "estado": "warn",
-     "estadoTxt": "Por confirmar",
-     "note": "La Convención Anual fijó el inicio el 2 ene y la Final el 23 ene; algunos medios dan otras fechas y no hay calendario oficial día por día."
+     "estado": "ok",
+     "estadoTxt": "Inicio confirmado",
+     "note": "La Convención Anual fijó el inicio el 2 ene y la Final el 23 ene; algunos medios dan otras fechas y no hay calendario oficial día por día. Inicio el 2 ene confirmado por el calendario de la LVBP (ACN)."
     },
     {
      "d": "2027-01-06",
@@ -3004,6 +3184,22 @@ const REPORT = {
     [
      "El Diario: ¿Qué hacer en Caracas durante las dos últimas semanas de diciembre? (15 dic 2026)",
      "https://eldiario.com/2026/12/15/eventos-culturales-en-diciembre/"
+    ],
+    [
+     "El Flow Venezuela: Alleh en el Forum de Valencia",
+     "https://www.elflowvenezuela.org.ve/alleh-a-punto-de-agotar-entradas-en-el-forum-de-valencia-con-su-show-musical-cuando-sea-grande/"
+    ],
+    [
+     "FM UC: Billo's y Los Reyes de la Demencia en el Hesperia Valencia",
+     "https://fm.uc.edu.ve/2026/12/04/billos-caracas-boys-y-los-reyes-de-la-demencia-despediran-el-2026-en-hesperia-valencia/14/"
+    ],
+    [
+     "ACN: calendario LVBP 2026-2027",
+     "https://acn.com.ve/lvbp-anuncia-calendario-temporada-2026-2027/"
+    ],
+    [
+     "MinCultura: Fiesta de los Pastores del Niño Jesús",
+     "https://www.mincultura.gob.ve/eventos/fiesta-de-los-pastores-del-nino-jesus/"
     ]
    ]
   }
